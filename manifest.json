@@ -1,0 +1,16 @@
+{
+  "name": "AP Micro 5-Point Studio",
+  "short_name": "AP Micro",
+  "description": "美高10年级 AP Microeconomics 交互式复习应用（目标 5 分）",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="AP Micro" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="manifest" href="manifest.json" />
+  <title>AP Micro 5-Point Studio · Unit 1 交互式复习应用</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 左侧导航栏 -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo">5</div>
+        <div class="brand-text">
+          <div class="brand-title">AP Micro Studio</div>
+          <div class="brand-sub">美高10年级 · 目标 5 分</div>
+        </div>
+      </div>
+
+      <!-- 单元切换区（预留 Unit 2 & Unit 3 扩展位） -->
+      <div class="unit-switcher">
+        <div class="sidebar-label">期末考范围 (Unit 1–3)</div>
+        <button class="unit-pill active" data-unit="1">
+          <span class="unit-dot live"></span>
+          <span class="unit-name">Unit 1 · Basic Concepts</span>
+          <span class="unit-badge">12–15%</span>
+        </button>
+        <button class="unit-pill locked" data-unit="2" title="完成 Unit 1 后开启 Unit 2 供需与弹性">
+          <span class="unit-dot"></span>
+          <span class="unit-name">Unit 2 · Supply &amp; Demand</span>
+          <span class="unit-badge">待解锁</span>
+        </button>
+        <button class="unit-pill locked" data-unit="3" title="完成 Unit 2 后开启 Unit 3 生产与成本">
+          <span class="unit-dot"></span>
+          <span class="unit-name">Unit 3 · Production &amp; Cost</span>
+          <span class="unit-badge">待解锁</span>
+        </button>
+      </div>
+
+      <!-- 功能导航 -->
+      <nav class="nav-menu">
+        <div class="sidebar-label">Unit 1 学习工作台</div>
+        <button class="nav-item active" data-tab="dashboard">
+          <span class="nav-icon">📊</span>
+          <span>学习总览 Dashboard</span>
+        </button>
+        <button class="nav-item" data-tab="learn">
+          <span class="nav-icon">📚</span>
+          <span>双语精讲 Learn (1.1–1.6)</span>
+        </button>
+        <button class="nav-item" data-tab="labs">
+          <span class="nav-icon">🔬</span>
+          <span>交互实验室 Labs</span>
+          <span class="nav-tag hot">3 Labs</span>
+        </button>
+        <button class="nav-item" data-tab="flashcards">
+          <span class="nav-icon">🗂️</span>
+          <span>双语闪卡 Flashcards</span>
+        </button>
+        <button class="nav-item" data-tab="quiz">
+          <span class="nav-icon">🎯</span>
+          <span>AP 刷题与模考 Quiz</span>
+          <span class="nav-tag" id="nav-wrong-badge" style="display:none">0 错题</span>
+        </button>
+        <button class="nav-item" data-tab="frq">
+          <span class="nav-icon">✍️</span>
+          <span>FRQ 简答特训</span>
+        </button>
+        <button class="nav-item" data-tab="cheatsheet">
+          <span class="nav-icon">⚡</span>
+          <span>考前速记 Cheat Sheet</span>
+        </button>
+      </nav>
+
+      <!-- 底部进度卡片 -->
+      <div class="sidebar-footer">
+        <div class="progress-mini">
+          <div class="progress-mini-head">
+            <span>Unit 1 掌握度</span>
+            <strong id="sidebar-mastery-pct">0%</strong>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="sidebar-mastery-bar" style="width: 0%"></div>
+          </div>
+        </div>
+        <button class="btn-ghost-sm" id="btn-reset-progress" title="清空本地学习记录">重置进度</button>
+      </div>
+    </aside>
+
+    <!-- 移动端遮罩 -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- 主内容区 -->
+    <div class="main-area">
+      <!-- 顶部工具条 -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menu-toggle" aria-label="展开导航">☰</button>
+          <div>
+            <h1 class="page-title" id="page-title">学习总览 Dashboard</h1>
+            <p class="page-subtitle" id="page-subtitle">AP Microeconomics · Unit 1 Basic Economic Concepts</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <!-- 语言模式切换 -->
+          <div class="lang-switch" role="group" aria-label="语言显示模式">
+            <button class="lang-btn active" data-lang="bilingual">中英双语</button>
+            <button class="lang-btn" data-lang="en">AP 英文</button>
+          </div>
+          <!-- 期末倒计时胶囊 -->
+          <button class="countdown-pill" id="btn-edit-dates" title="点击自定义考试日期">
+            <span>期末考</span>
+            <strong id="finals-days-left">--天</strong>
+          </button>
+        </div>
+      </header>
+
+      <!-- 视图容器 -->
+      <main class="content" id="content">
+        <!-- 1. Dashboard -->
+        <section class="view active" id="view-dashboard"></section>
+
+        <!-- 2. Learn -->
+        <section class="view" id="view-learn"></section>
+
+        <!-- 3. Interactive Labs -->
+        <section class="view" id="view-labs"></section>
+
+        <!-- 4. Flashcards -->
+        <section class="view" id="view-flashcards"></section>
+
+        <!-- 5. Quiz & Mock Exam -->
+        <section class="view" id="view-quiz"></section>
+
+        <!-- 6. FRQ Practice -->
+        <section class="view" id="view-frq"></section>
+
+        <!-- 7. Cheat Sheet -->
+        <section class="view" id="view-cheatsheet"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- 自定义考试日期弹窗 -->
+  <div class="modal-overlay" id="date-modal" style="display:none;">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>设置你的考试时间</h3>
+        <button class="modal-close" id="close-date-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="form-field">
+          <span>期末考试日期（Unit 1–3，默认明年 1 月初）</span>
+          <input type="date" id="input-finals-date" />
+        </label>
+        <label class="form-field">
+          <span>AP Microeconomics 大考日期（默认明年 5 月）</span>
+          <input type="date" id="input-ap-date" />
+        </label>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-secondary" id="cancel-date-modal">取消</button>
+        <button class="btn-primary" id="save-date-modal">保存日期</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全局轻提示 -->
+  <div class="toast" id="toast"></div>
+
+  <!-- 数据与逻辑脚本（直接双击打开亦无 CORS 问题） -->
+  <script src="data/unit1.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
