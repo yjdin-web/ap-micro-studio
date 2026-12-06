@@ -1502,3 +1502,153 @@ body.en-mode .cn-inline {
     font-size: 23px;
   }
 }
+
+/* ================= v2.0 爬坡精讲 & 弱点诊断系统 ================= */
+.intuition-box {
+  background: linear-gradient(135deg, #f0fdf4, #ecfeff);
+  border: 1px solid #a7f3d0;
+  border-radius: var(--radius-md);
+  padding: 12px 15px;
+  font-size: 14px;
+  color: #064e3b;
+  margin-bottom: 12px;
+  line-height: 1.65;
+}
+
+.step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 99px;
+  margin-bottom: 6px;
+  letter-spacing: 0.3px;
+}
+
+.step-pill.s1 { background: #d1fae5; color: #065f46; }
+.step-pill.s2 { background: #dbeafe; color: #1e40af; }
+.step-pill.s3 { background: #fef3c7; color: #92400e; }
+
+.quick-check-card {
+  background: linear-gradient(135deg, #f5f3ff, #eff6ff);
+  border: 1.5px solid #c4b5fd;
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+
+.qc-opt {
+  width: 100%;
+  text-align: left;
+  padding: 10px 14px;
+  margin-top: 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+
+.qc-opt:hover { border-color: var(--purple); background: var(--purple-soft); }
+.qc-opt.ok { border-color: var(--green); background: var(--green-soft); color: #065f46; }
+.qc-opt.bad { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+
+/* 弱点诊断条 */
+.health-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.health-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
+
+.health-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.health-dot.red { background: var(--red); box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.16); }
+.health-dot.amber { background: var(--amber); box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.16); }
+.health-dot.green { background: var(--green); box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.16); }
+.health-dot.gray { background: #94a3b8; }
+
+.health-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.health-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+/* 错因标签芯片 */
+.reason-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.reason-chip {
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--border-strong);
+  background: #fff;
+  color: var(--ink-secondary);
+  transition: all 0.15s ease;
+}
+
+.reason-chip:hover {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.reason-chip.active {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #fff;
+}
+
+.streak-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: var(--amber-soft);
+  color: #92400e;
+  border: 1px solid var(--amber-border);
+}
+
+.level-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 14px;
+}

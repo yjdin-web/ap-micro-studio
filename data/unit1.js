@@ -11,53 +11,63 @@ window.AP_MICRO_DATA.unit1 = {
       id: "1.1",
       titleEn: "Scarcity & Opportunity Cost",
       titleCn: "稀缺性与机会成本",
-      summary: "无限欲望与有限资源的矛盾、权衡与次优机会成本、生产要素、微观 vs 宏观、实证 vs 规范。",
+      summary: "从“一天只有 24 小时”的生活直觉出发，吃透稀缺、权衡、次优机会成本、沉没成本、四大生产要素与实证/规范。",
+      quickCheck: {
+        q: "小测：你花 $15 买了一张不能退的电影票，进场看了 10 分钟发现超级烂。为了“不浪费 $15”，坚持把烂片看完理性吗？",
+        options: ["理性，毕竟花了 $15", "不理性，$15 已经是沉没成本，继续看只会再搭进 2 小时机会成本"],
+        answer: 1,
+        explain: "完全正确！已经花掉且退不回来的 $15 叫 Sunk Cost（沉没成本）。你真正该比较的是：接下来 2 小时看烂片的收益 vs 拿这 2 小时去干别的事的收益！"
+      },
       concepts: [
         {
           id: "c1-1-1",
           titleEn: "Scarcity & The Study of Economics",
           titleCn: "稀缺性与经济学本质",
+          intuition: "想象周五晚上你既想打 3 小时游戏、又想把 AP 作业写完、还想 10 点睡觉——但晚上总共只有 4 小时！欲望无限、时间/钱有限，逼着你必须做取舍，这就是经济学研究的全部起点。",
           defEn: "Scarcity exists because society has unlimited wants and needs, but limited (finite) resources to satisfy them. Economics is the study of how individuals and societies make choices under conditions of scarcity.",
-          defCn: "人类的欲望是无限的，但时间、金钱、自然资源都是有限的。正是因为「稀缺（Scarcity）」，我们才被迫做出选择（Choices）——这就是整个微观经济学的起点。",
-          trap: "AP 高频陷阱：Scarcity ≠ Shortage！Scarcity（稀缺）是永恒普遍存在的（连比尔盖茨一天也只有 24 小时）；Shortage（短缺）是短期价格过低导致需求大于供给的现象（Unit 2 会学）。",
-          example: "课堂同款：你的 1 小时可以打工赚 $20、学 AP 多拿 2 分、打游戏或睡觉。一天只有 24 小时 → 必须选择。"
+          defCn: "人类欲望无限，但资源（时间、金钱、自然资源、劳动力）有限。因为稀缺（Scarcity），每个人和社会都必须做选择（Choices）。",
+          trap: "2026 AP CED 两大细节：① Scarcity（永恒稀缺）≠ Shortage（价格偏低导致的短期短缺）；② 少数「非竞争性资源」（如已公开的数学定理/知识 established knowledge、阳光）可以同时给无数人用而不会变少，因此不属于稀缺资源。",
+          example: "课堂同款：你的 1 小时可以打工赚 $20、学 AP 多拿 2 分、打游戏或睡觉。选了一个就必然错过其他。"
         },
         {
           id: "c1-1-2",
-          titleEn: "Trade-offs vs. Opportunity Cost",
-          titleCn: "权衡利弊 vs. 机会成本",
-          defEn: "A trade-off includes ALL the alternatives sacrificed when making a decision. Opportunity cost is specifically the value of the NEXT BEST alternative forgone (financial or nonfinancial).",
-          defCn: "Trade-off（权衡）= 放弃的「全部」其他选项；Opportunity Cost（机会成本）= 被放弃选项中「最香的那一个（次优选择）」。",
-          formula: "Opportunity Cost of X = ΔY / ΔX  (放弃的 Y 数量 ÷ 获得的 X 数量，带单位！)",
-          trap: "5 分避坑：1) 机会成本只算「次优那一个」，绝不能把所有放弃的选项相加！2) 已经付出去且无法退回的钱叫 Sunk Cost（沉没成本），绝不计入当前决策的机会成本！",
-          example: "如果你偏好顺序是：看书 > 看电视 > 听音乐。选择看书的 Trade-off 是「看电视 + 听音乐」，但机会成本仅仅是「看电视」。"
+          titleEn: "Trade-offs, Opportunity Cost & Sunk Cost",
+          titleCn: "权衡利弊、机会成本与沉没成本",
+          intuition: "假设你晚饭最想吃汉堡（第 1 喜欢），其次想吃拉面（第 2 喜欢），最后才是沙拉（第 3 喜欢）。你买了汉堡，放弃了拉面和沙拉——「放弃的全部」叫权衡，但你真正心疼的只是排第 2 的拉面（因为就算不吃汉堡，你也不会去吃沙拉！），这就是机会成本。",
+          defEn: "A trade-off includes ALL alternatives sacrificed. Opportunity cost is specifically the value of the NEXT BEST alternative forgone (financial or nonfinancial). Sunk costs are past unrecoverable costs that must be ignored.",
+          defCn: "Trade-off = 放弃的所有选项；Opportunity Cost = 放弃选项中最香的那一个（次优选择）；Sunk Cost = 已经花出去且拿不回来的成本（如不可退的门票）。",
+          formula: "Per-Unit Opportunity Cost of X = ΔY / ΔX  (放弃的 Y 数量 ÷ 获得的 X 数量，必须带单位！)",
+          trap: "5 分避坑：① 绝不能把所有放弃选项加起来算机会成本！② 已付且不能退的钱（Sunk Cost）绝不计入当前决策的机会成本！③ 如果次优选项本身也要掏钱（如票价 $40 但你觉得值 $50 的音乐会），你放弃的净收益是 $50 − $40 = $10！",
+          example: "已经买了不能退的足球票，同时有票价 $40、你估值 $50 的音乐会 → 足球票是沉没成本不算，放弃音乐会的净价值是 $10。"
         },
         {
           id: "c1-1-3",
           titleEn: "Factors of Production (Resources)",
           titleCn: "四大生产要素与对应回报",
-          defEn: "The four scarce resources used to produce goods and services: Land, Labor, Capital (Physical & Human), and Entrepreneurship.",
-          defCn: "所有经济产出都依赖四大生产要素，AP 考试常考要素分类及其对应收入回报：",
+          intuition: "开一家校园奶茶店需要四样东西：茶叶牛奶和水（自然资源 Land）、摇奶茶的店员（劳动 Labor）、封口机制冰机和店员手艺（实物+人力资本 Capital）、冒着亏钱风险把店开起来的老板（企业家才能 Entrepreneurship）。",
+          defEn: "The four scarce resources used to produce goods and services: Land (natural resources), Labor (human effort), Capital (Physical tools/machinery & Human skills/education), and Entrepreneurship.",
+          defCn: "AP 考试常考把具体物品归类到哪一种生产要素，以及对应的要素回报：",
           tableHtml: `
             <table class="mini-table">
               <thead><tr><th>Factor 要素</th><th>Meaning 含义</th><th>Reward 回报</th></tr></thead>
               <tbody>
-                <tr><td><strong>Land</strong> 土地</td><td>所有自然资源（耕地、石油、矿产、森林、水）</td><td>Rent 地租</td></tr>
-                <tr><td><strong>Labor</strong> 劳动</td><td>人的体力与脑力投入</td><td>Wage 工资</td></tr>
-                <tr><td><strong>Capital</strong> 资本</td><td>Physical Capital（机器、厂房、工具）+ Human Capital（教育、技能）</td><td>Interest 利息</td></tr>
-                <tr><td><strong>Entrepreneurship</strong> 企业家才能</td><td>组织其他要素、创新并承担经营风险的能力</td><td>Profit 利润</td></tr>
+                <tr><td><strong>Land</strong> 土地</td><td>一切自然资源（土地、石油、矿产、森林、水、鱼群）</td><td>Rent 地租</td></tr>
+                <tr><td><strong>Labor</strong> 劳动</td><td>人的体力与脑力付出</td><td>Wage 工资</td></tr>
+                <tr><td><strong>Capital</strong> 资本</td><td>Physical Capital（机器、厂房、电脑、工具）+ Human Capital（教育、技能）</td><td>Interest 利息</td></tr>
+                <tr><td><strong>Entrepreneurship</strong> 企业家才能</td><td>整合资源、技术创新并承担经营风险的人</td><td>Profit 利润</td></tr>
               </tbody>
             </table>
           `,
-          trap: "头号坑点：在经济学中，Capital（资本）指的是机器、工具、厂房等「实物资本」和技能「人力资本」，绝对不是现金或股票（Financial capital / Money is NOT a factor of production）！"
+          trap: "头号高频陷阱：现金、钞票、股票、债券（Money / Financial Capital）都不是经济学意义上的 Capital！它们只是交易媒介，不能直接造出商品。"
         },
         {
           id: "c1-1-4",
           titleEn: "Micro vs. Macro & Positive vs. Normative",
           titleCn: "微观 vs 宏观 · 实证 vs 规范",
-          defEn: "Microeconomics studies individual units (households, firms, specific markets). Macroeconomics studies the economy as a whole (GDP, inflation, unemployment). Positive statements describe 'what is' (fact-based, testable); Normative statements express 'what ought to be' (value judgments).",
-          defCn: "微观 = 放大镜（个人、家庭、单个企业、单个行业价格与产量）；宏观 = 望远镜（全国 GDP、通胀、失业率）。实证 = 客观事实（可以检验对错，即使说错了也是实证）；规范 = 主观价值判断（常见词：should, ought to, best, fair, more harmful）。",
-          example: "实证：原油价格上涨会导致汽油价格上升（可检验）。规范：政府应该禁止在公共场所吸烟 / 失业比通胀更有害（主观判断）。"
+          intuition: "微观像「显微镜」，盯住一家奶茶店、一个家庭或一台 iPhone 的价格；宏观像「航拍无人机」，俯瞰整个国家的 GDP、全国失业率和通货膨胀。实证像「记者报道事实」（能查数据验真假），规范像「评论员提建议」（带有‘应该/更好/不公平’的主观立场）。",
+          defEn: "Microeconomics studies individual decision-makers (households, firms, specific markets). Macroeconomics studies economy-wide aggregates (GDP, inflation, unemployment). Positive statements describe 'what is' (testable facts); Normative statements express 'what ought to be' (value judgments).",
+          defCn: "做题秒杀技巧：看到单个企业/单个商品/个人消费 → Micro；看到全国/GDP/整体通胀失业 → Macro。看到 should / ought to / fair / best / more harmful → Normative。",
+          trap: "隐藏陷阱：一句「说错了的客观陈述」（例如“苹果涨价会让所有人买更多苹果”）依然属于 Positive Statement（实证陈述）！因为只要它能用数据检验真假，不管对错都是实证，不是规范。"
         }
       ]
     },
@@ -65,32 +75,40 @@ window.AP_MICRO_DATA.unit1 = {
       id: "1.2",
       titleEn: "Resource Allocation & Economic Systems",
       titleCn: "资源配置与经济体制",
-      summary: "三大基本经济问题（What / How / For whom）以及市场经济、计划经济、混合经济的对比。",
+      summary: "任何社会都要回答的三个问题（造什么、怎么造、给谁用），以及市场经济、计划经济、混合经济的底层差异。",
+      quickCheck: {
+        q: "小测：如果题干出现 'central planners set quotas and own factories'，它描述的是哪种经济体制？",
+        options: ["Market Economy 市场经济", "Command Economy 计划经济", "Mixed Economy 混合经济"],
+        answer: 1,
+        explain: "秒杀成功！看到 central / planning / government control / quotas 就是 Command Economy（计划经济）。"
+      },
       concepts: [
         {
           id: "c1-2-1",
           titleEn: "The Three Basic Economic Questions",
           titleCn: "三大基本经济问题",
-          defEn: "Every society must answer three fundamental questions because of scarcity: (1) What goods and services to produce? (2) How to produce them? (3) For whom to produce them (who gets them)?",
-          defCn: "任何社会都绕不开三问：① 生产什么（造大炮还是造面包）？② 如何生产（用机器人还是用人工）？③ 为谁生产（按价高者得，还是按政府配额分配）？"
+          intuition: "假如全班去露营，预算只有 $500：买披萨还是烧烤（生产什么）？自己动手烤还是叫外卖（如何生产）？按 AA 制给付钱的人吃，还是班长统一每人分两块（为谁生产）？整个国家面临的正是同样的三问。",
+          defEn: "Every society must answer three fundamental resource allocation questions: (1) What goods and services to produce? (2) How to produce them? (3) For whom to produce them (who consumes them)?",
+          defCn: "① 生产什么（What）② 如何生产（How）③ 为谁生产（For whom / Who consumes）。不同经济体制的本质区别，就是「谁拥有资源、谁来回答这三个问题」。"
         },
         {
           id: "c1-2-2",
-          titleEn: "Three Economic Systems",
+          titleEn: "Market, Command & Mixed Economies",
           titleCn: "三种经济体制对比",
-          defEn: "Economic systems differ based on who owns resources and how the three basic economic questions are answered: Market (Capitalist), Command (Centrally Planned), and Mixed Economies.",
-          defCn: "抓题干关键词秒选经济体制：",
+          intuition: "市场经济靠「价格和利润」当自动红绿灯：大家爱喝椰云拿铁，卖得贵利润高，商家抢着做；计划经济靠「总指挥部发指令」：统一规定造多少、卖多少钱、分给谁；现实中美国、中国、欧洲都是两者结合的混合经济。",
+          defEn: "Economic systems differ in institutional arrangements and coordinating mechanisms: Market (private property, prices & incentives), Command (central government ownership & planning), and Mixed Economies (market-led with government regulation and safety nets).",
+          defCn: "抓题干关键词对比记忆：",
           tableHtml: `
             <table class="mini-table">
-              <thead><tr><th>System 体制</th><th>Keywords 题干关键词</th><th>Who Decides? 谁决定</th><th>Pros &amp; Cons 优缺点</th></tr></thead>
+              <thead><tr><th>System 体制</th><th>Keywords 关键词</th><th>Coordinating Mechanism 核心机制</th><th>Pros &amp; Cons 优缺点</th></tr></thead>
               <tbody>
-                <tr><td><strong>Market Economy</strong><br>市场经济</td><td>free, private property, competition, price signals, innovation, self-interest</td><td>消费者与企业通过价格信号与竞争自主决定</td><td>✅ 高效、创新强、灵活<br>⚠️ 贫富差距大、市场失灵（垄断/污染）</td></tr>
-                <tr><td><strong>Command Economy</strong><br>计划经济</td><td>centralized, government control, central planning, quotas</td><td>政府中央计划统一决定生产与分配</td><td>✅ 可集中资源、保障基本供给<br>⚠️ 缺乏激励、低效、短缺、选择极少</td></tr>
-                <tr><td><strong>Mixed Economy</strong><br>混合经济</td><td>most countries, market + government regulation</td><td>市场为主，政府负责法规、公共品与再分配</td><td>✅ 兼顾效率与公平（现实中绝大多数国家）<br>⚠️ 政府干预本身也可能失灵</td></tr>
+                <tr><td><strong>Market</strong><br>市场经济</td><td>free, private property, competition, price signals, innovation</td><td>消费者需求 + 价格信号 + 利润激励</td><td>✅ 高效、创新快、选择多<br>⚠️ 贫富分化、垄断/污染等市场失灵</td></tr>
+                <tr><td><strong>Command</strong><br>计划经济</td><td>centralized, planning, government control, quotas</td><td>政府中央计划统一安排产出与分配</td><td>✅ 可集中资源办大事、兜底基本需求<br>⚠️ 缺信息、缺激励、短缺、创新慢</td></tr>
+                <tr><td><strong>Mixed</strong><br>混合经济</td><td>most countries, market + government intervention</td><td>市场配置为主 + 政府法治、公共品与再分配</td><td>✅ 兼顾效率与公平<br>⚠️ 政府干预过度也可能低效</td></tr>
               </tbody>
             </table>
           `,
-          example: "课件经典案例：朝鲜（计划经济，GDP ≈ $13B）vs 韩国（市场经济，GDP ≈ $1.6T），卫星夜景对比极其鲜明，体现了激励机制与产权对资源配置效率的决定性作用。"
+          example: "课件经典对比：朝鲜（计划，GDP ≈ $13B）vs 韩国（市场，GDP ≈ $1.6T），激励机制与私有产权极大影响资源配置效率。"
         }
       ]
     },
@@ -98,49 +116,69 @@ window.AP_MICRO_DATA.unit1 = {
       id: "1.3",
       titleEn: "Production Possibilities Curve (PPC)",
       titleCn: "生产可能性曲线",
-      summary: "曲线上/内/外三类点、生产效率 vs 配置效率、直线 vs 凹曲线（机会成本递增）、PPC 移动与资本品增长。",
+      summary: "把一个国家的“最大产能边界”画成一张图：三类点、效率、三种曲线形状、移动因素，以及多造机器（资本品）如何带来未来腾飞。",
+      quickCheck: {
+        q: "小测：某国突发金融危机导致 15% 工人失业，这在 PPC 图上表现为？",
+        options: ["整条 PPC 向左内移", "PPC 不动，生产点从曲线上掉进曲线内部"],
+        answer: 1,
+        explain: "太棒了！躲过了 AP 第一大坑！工人和工厂都还在，潜在产能没消失，只是没被充分利用 → 曲线不动，点掉入内部（Inefficient）。"
+      },
       concepts: [
         {
           id: "c1-3-1",
-          titleEn: "PPC Definition, Assumptions & Three Regions",
-          titleCn: "PPC 定义、四大假设与三类点",
-          defEn: "The PPC (or PPF) illustrates the maximum combinations of two goods an economy can produce given fixed resources, fixed technology, and full employment.",
-          defCn: "4 个前提假设：① 只生产两种商品 ② 资源充分利用（Full employment）③ 资源数量与质量固定 ④ 技术水平固定。",
+          titleEn: "PPC Model: Boundary, Assumptions & Three Regions",
+          titleCn: "PPC 产能边界、四大假设与三类点",
+          intuition: "考前你只有 10 小时，要么复习数学、要么复习经济。你全力以赴不摸鱼时能考出的所有最高分组合连成一条边界线（PPC）：摸鱼玩手机会掉到「线里面」（浪费时间），想同时两科都学 10 小时在「线外面」（目前做不到，除非找到高效学霸笔记让效率翻倍！）。",
+          defEn: "The PPC shows the maximum combinations of two goods an economy can produce given fixed resources, fixed technology, and full employment.",
+          defCn: "4 个前提假设：① 只生产两种商品 ② 资源充分利用 ③ 资源固定 ④ 技术固定。",
           tableHtml: `
             <table class="mini-table">
-              <thead><tr><th>Position 位置</th><th>Meaning 经济含义</th><th>Efficiency 效率状态</th></tr></thead>
+              <thead><tr><th>Position 位置</th><th>Meaning 含义</th><th>Efficiency 效率</th></tr></thead>
               <tbody>
-                <tr><td><strong>On the curve</strong> 曲线上</td><td>资源 100% 充分利用，想多造 A 必须少造 B</td><td>Productively Efficient（生产有效率）</td></tr>
-                <tr><td><strong>Inside the curve</strong> 曲线内</td><td>存在闲置资源、失业（Unemployment）或浪费</td><td>Feasible but Inefficient（可行但低效）</td></tr>
-                <tr><td><strong>Outside the curve</strong> 曲线外</td><td>超出当前资源与技术上限（除非通过贸易消费或经济增长）</td><td>Unattainable / Impossible（当前不可达）</td></tr>
+                <tr><td><strong>On the PPC</strong> 曲线上</td><td>资源 100% 充分利用，想多造 A 必须少造 B</td><td>Productively Efficient（生产有效率）</td></tr>
+                <tr><td><strong>Inside the PPC</strong> 曲线内</td><td>存在闲置资源、失业（Unemployment）或浪费</td><td>Feasible but Inefficient（可行但低效）</td></tr>
+                <tr><td><strong>Outside the PPC</strong> 曲线外</td><td>超出当前资源与技术极限</td><td>Unattainable（当前不可达；仅能靠经济增长外移，或靠贸易实现曲线外“消费”）</td></tr>
               </tbody>
             </table>
           `,
-          trap: "5 分辨析：如果经济发生衰退或大规模失业，PPC 曲线「不会向左移动」！而是生产点从曲线上移到「曲线内部（inside the curve）」。"
+          trap: "5 分核心结论：从「曲线内部」移动到「曲线上」，可以同时增加两种商品产量，不需要牺牲另一种商品（此时增产的机会成本为 0）！"
         },
         {
           id: "c1-3-2",
           titleEn: "Productive vs. Allocative Efficiency",
           titleCn: "生产效率 vs. 配置效率",
-          defEn: "Productive efficiency occurs at ANY point on the PPC (producing at lowest possible cost with full employment). Allocative efficiency occurs at the ONE specific point on the PPC that society desires most (MB = MC).",
-          defCn: "曲线上「每一个点」都具备生产效率（没浪费资源）；但只有「最符合社会消费者偏好」的那一个特定点才具备配置效率。两者同时满足 = 经济完全有效率。",
-          trap: "注意：单看一张普通 PPC 图，你可以判断哪些点是 productively efficient（在线上），但无法仅凭 PPC 曲线判断哪个点是 allocatively efficient（除非题目明确给出社会偏好或 MB=MC 条件）。"
+          intuition: "假如一个国家把 100% 资源全用来造左脚鞋子、不造右脚鞋——它没浪费一点皮革（生产有效率，在曲线上），但老百姓根本穿不了（没有配置效率）！既不浪费资源、又恰好造出大家最想要的组合，才是配置有效率。",
+          defEn: "Productive efficiency occurs at ANY point on the PPC (full employment, lowest cost). Allocative efficiency occurs at the ONE specific point on the PPC that maximizes society's satisfaction (where MB = MC).",
+          defCn: "曲线上所有点都满足 Productive Efficiency；但只有最符合社会偏好的那个唯一点才满足 Allocative Efficiency。",
+          trap: "考场提醒：如果题目只给一张普通 PPC 图、没提消费者偏好，你只能判断“曲线上的点都是 productively efficient”，绝对不能随便指一个点说它是 allocatively efficient！"
         },
         {
           id: "c1-3-3",
-          titleEn: "Constant vs. Increasing Opportunity Cost",
-          titleCn: "直线（恒定）vs 凹曲线（递增机会成本）",
-          defEn: "A straight-line PPC indicates constant opportunity cost (resources are perfectly adaptable/substitutable between both goods). A bowed-out (concave to the origin) PPC indicates increasing opportunity cost because resources are specialized and not equally adaptable.",
-          defCn: "直线 PPC = 机会成本不变（两种商品所需资源高度相似，如披萨和意面）。凹向原点（Bowed-out / Concave）PPC = 机会成本递增定律（Law of Increasing Opportunity Cost），因为资源各有专长（Resource Substitutability 不完全），越往极限生产，被迫转行的资源越不擅长，牺牲的另一商品就越多。",
-          example: "造电脑的工程师去烤披萨效率极低，所以从全造电脑转向全造披萨时，每多烤一批披萨牺牲的电脑越来越多 → 曲线向外凸出。"
+          titleEn: "Three PPC Shapes: Constant, Increasing & Decreasing OC",
+          titleCn: "三种形状：直线、凹曲线与凸曲线（CED 必考）",
+          intuition: "如果把烤披萨的厨师调去煮意面，手艺差不多，每多做 10 份意面永远只少烤 10 个披萨 → 直线（机会成本不变）。但如果把硅谷程序员拉去烤披萨，越往后拉来的顶尖工程师烤披萨越笨手笨脚、放弃的电脑却越来越多 → 向外鼓出的凹曲线（机会成本递增）！",
+          defEn: "Straight-line PPC = Constant opportunity cost (resources are perfectly adaptable). Concave/Bowed-out PPC = Increasing opportunity cost (resources are specialized / imperfect substitutability). Convex/Bowed-in PPC = Decreasing opportunity cost (rare).",
+          defCn: "记住三种图形与机会成本的一一对应：",
+          tableHtml: `
+            <table class="mini-table">
+              <thead><tr><th>PPC Shape 形状</th><th>Opportunity Cost 机会成本</th><th>Reason 原因</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Straight Line</strong> 直线</td><td>Constant 恒定不变</td><td>两种商品所需资源高度相似、可完美替代</td></tr>
+                <tr><td><strong>Concave / Bowed-out</strong> 凹向原点（外凸）</td><td><strong>Increasing 递增（最常见！）</strong></td><td>资源具有专用性（Not equally adaptable）</td></tr>
+                <tr><td><strong>Convex / Bowed-in</strong> 凸向原点（内凹）</td><td>Decreasing 递减（罕见）</td><td>规模专业化效应导致越造越省（CED 仅要求识图）</td></tr>
+              </tbody>
+            </table>
+          `,
+          example: "AP 2012 真题原考：Why is a PPC bowed out from the origin? → 选 Increasing opportunity cost！"
         },
         {
           id: "c1-3-4",
-          titleEn: "Shifters of PPC & Capital Goods Growth",
-          titleCn: "PPC 移动因素与长期经济增长",
-          defEn: "Only two factors shift the PPC: (1) Changes in the quantity or quality of resources (Land, Labor, Capital, Human Capital), and (2) Changes in technology. Producing more Capital Goods today leads to greater outward PPC shift (economic growth) in the future.",
-          defCn: "能移动 PPC 的只有两大类：① 生产要素的数量或质量变化（人口增加、教育提升、发现新油田、机器损毁）② 技术变化（科技进步）。如果技术只改善某一种商品（如披萨烤箱升级），PPC 仅在该商品轴上「单边旋转外移」！",
-          trap: "三大经典干扰项（绝对不会移动 PPC！）：❌ 商品价格变化 ❌ 消费者口味/需求变化（只会导致沿曲线移动） ❌ 失业率变化（只是曲线内外点的移动）。"
+          titleEn: "PPC Shifts (Growth / Contraction) & Capital Goods",
+          titleCn: "PPC 移动与「多造机器（资本品）→ 未来暴涨」",
+          intuition: "如果把国家比作游戏玩家：把金币全花在买皮肤享受（Consumer Goods），今天很爽但以后升级慢；如果今天忍痛少买皮肤、多买采矿机和高级装备（Capital Goods），明年你的产能边界就会猛地向外扩张一大圈！",
+          defEn: "Only changes in (1) resource quantity/quality or (2) technology shift the PPC. Outward shift = Economic Growth; Inward shift = Economic Contraction. Investing more in Capital Goods today generates faster outward shift in the future.",
+          defCn: "移动规则：① 全行业资源/教育/技术提升 → 双边外移；② 单行业技术突破（如仅披萨烤箱升级）→ 单轴旋转外移；③ 战争/灾害毁掉工厂资源 → 内移（Economic Contraction）。",
+          trap: "绝对不会移动 PPC 的三大干扰项：❌ 商品价格变化 ❌ 消费者需求/口味变化（只是沿曲线移动） ❌ 失业率变化（只是曲线内外点的移动）。"
         }
       ]
     },
@@ -148,33 +186,42 @@ window.AP_MICRO_DATA.unit1 = {
       id: "1.4",
       titleEn: "Comparative Advantage & Trade",
       titleCn: "比较优势与贸易",
-      summary: "绝对优势 vs 比较优势、Output 题与 Input 题公式对比、专业化与互利贸易条件（Terms of Trade）。",
+      summary: "哪怕同桌样样都比你强，你们依然应该分工合作！用 OOO / IOU 口诀 10 秒拿下表格题、PPC 图形题与贸易条件区间。",
+      quickCheck: {
+        q: "小测：做比较优势题拿到表格后，动手算之前的第一步永远是什么？",
+        options: ["直接拿第二列除以第一列", "先看清表头单位是 Output（产量）还是 Input（所需时间/工人数）"],
+        answer: 1,
+        explain: "100 分习惯！90% 丢分都是因为没看清 Input 还是 Output 就直接套公式，记住 Output 用 OOO，Input 用 IOU！"
+      },
       concepts: [
         {
           id: "c1-4-1",
           titleEn: "Absolute vs. Comparative Advantage",
           titleCn: "绝对优势 vs. 比较优势",
-          defEn: "Absolute advantage: producing more output with the same resources, OR using fewer inputs to produce the same output. Comparative advantage: producing a good at a LOWER opportunity cost than another producer.",
-          defCn: "绝对优势比的是「谁造得更多 / 花的时间更少」；比较优势比的是「谁的机会成本更低」。即使一个国家在所有商品上都有绝对优势，它也不可能在两种商品上同时拥有比较优势（除非两国机会成本完全相同）。",
-          trap: "黄金结论：贸易与专业化的基础是「比较优势（Comparative Advantage）」，不是绝对优势！"
+          intuition: "假设学霸同桌做 PPT 只要 1 小时、写演讲稿只要 2 小时；你做 PPT 要 2 小时、写演讲稿要 8 小时。同桌两样都比你快（双绝对优势），但同桌写 1 份稿的时间能做 2 份 PPT，你做 1 份 PPT 只耽误 0.25 份稿——所以你专做 PPT、同桌专写稿，总耗时最少，双赢！",
+          defEn: "Absolute advantage: producing MORE output with the same resources, OR using FEWER inputs per unit. Comparative advantage: producing at a LOWER opportunity cost than another producer.",
+          defCn: "绝对优势比「绝对速度/产量」；比较优势比「机会成本谁更低」。哪怕一国占双绝对优势，也不可能在两种商品上同时占比较优势（只要两国机会成本不相等）。",
+          trap: "核心定律：专业化与国际贸易的唯一基础是 Comparative Advantage（比较优势），不是 Absolute Advantage！"
         },
         {
           id: "c1-4-2",
-          titleEn: "Output vs. Input Formula (AP Killer Trick!)",
-          titleCn: "产量题（Output）vs 投入题（Input）秒算口诀",
-          defEn: "Always identify whether the table gives OUTPUT (quantity produced per hour/day) or INPUT (hours/workers/acres needed per unit). Their opportunity cost formulas are exact reciprocals!",
-          defCn: "做题第一步先看表头单位！记住经典 AP 口诀：Output → Other Over (OOO)；Input → Input Over (IOU)：",
-          formula: "① Output 题（给产量）：  OC of X = (Y 的产量) ÷ (X 的产量)   [Other Goes Over]\n② Input  题（给时间/投入）：OC of X = (X 的投入) ÷ (Y 的投入)   [Input Goes Over / Other Goes Under]",
-          trap: "绝对优势也要注意区分！Output 题选「数字大」的；Input 题（比如造一辆车需要几小时）选「数字小」的（花时间越少越厉害）！比较优势永远选「机会成本小」的。"
+          titleEn: "Output (OOO) vs. Input (IOU) & Reading PPC Graphs",
+          titleCn: "产量题 vs 投入题秒算口诀 + PPC 读图法",
+          intuition: "考场最怕公式搞反！记住 6 个字母保命口诀：Output（产量）→ Other Over（对方放分子）；Input（投入时间/人数）→ Input Over / Other Under（自己放分子）。如果题目给的是两条直线 PPC 图，两个坐标轴截距就是「最大产量」，直接当 Output 题算！",
+          defEn: "Output tables (and PPC intercepts) give maximum quantity produced per time period: OC(X) = Y/X. Input tables give hours/workers/acres required per unit: OC(X) = X/Y.",
+          defCn: "一步到位对照表：",
+          formula: "① Output 题（给产量 / 给 PPC 截距）：\n   • 绝对优势：选数字【大】的\n   • 机会成本：OC of 1 X = Y ÷ X  [OOO: Other Goes Over]\n\n② Input 题（给小时 / 工人数 / 土地亩数）：\n   • 绝对优势：选数字【小】的（花越少时间越强！）\n   • 机会成本：OC of 1 X = X ÷ Y  [IOU: Other Goes Under]",
+          trap: "Krugman 教材高频坑：看到 'In Italy, an automobile takes 8 workers and a ton of wine takes 2 workers' → 这是 Input 题！别直接用 2/8 当成汽车机会成本，应该是 8/2 = 4 吨酒！"
         },
         {
           id: "c1-4-3",
-          titleEn: "Specialization, Terms of Trade & Consumption Beyond PPC",
-          titleCn: "专业化、贸易条件与超越 PPC 消费",
-          defEn: "Mutually beneficial Terms of Trade (TOT) for 1 unit of Good X must fall strictly BETWEEN the two countries' opportunity costs of producing X. Specialization and trade allow countries to CONSUME beyond their own PPC.",
-          defCn: "只要成交价落在「两国各自生产 1 单位该商品的机会成本之间」，卖方赚得比自己做划算，买方买得比自己做便宜，双方双赢！",
-          formula: "Low OC(X)  <  Terms of Trade (Price of 1 X in terms of Y)  <  High OC(X)",
-          example: "中国 1 单位布 OC = 0.5 米，美国 1 单位布 OC = 1.5 米。只要 1 布换 0.5 ~ 1.5 米之间（如 1 布换 1 米），中美双方都能消费在各自 PPC 之外的点！"
+          titleEn: "Terms of Trade & Consumption Beyond the PPC",
+          titleCn: "互利贸易条件与「突破 PPC 消费」",
+          intuition: "你做 1 块布成本是 0.5 袋米，我做 1 块布成本是 1.5 袋米。只要你卖给我 1 块布收 1 袋米（严格卡在 0.5 和 1.5 之间）：你本来只值 0.5 袋米现在卖了 1 袋米（赚翻！），我本来自己做要花 1.5 袋米现在只要 1 袋米（省翻！）——双方都吃到了单干时吃不到的组合！",
+          defEn: "Mutually beneficial Terms of Trade (TOT) for 1 unit of Good X must lie strictly BETWEEN the two producers' opportunity costs of X. Specialization and trade allow countries to CONSUME beyond their own PPCs (while production remains ON each PPC).",
+          defCn: "公式速算：只要成交价严格落在两国机会成本之间，双方就都获益。",
+          formula: "卖方(低成本国) OC(X)  <  Terms of Trade (1 X 换多少 Y)  <  买方(高成本国) OC(X)",
+          trap: "精准措辞（FRQ 必考）：贸易让国家「消费（Consume）」在 PPC 之外，而不是「生产（Produce）」在 PPC 之外，也不会移动 PPC 本身！"
         }
       ]
     },
@@ -182,25 +229,33 @@ window.AP_MICRO_DATA.unit1 = {
       id: "1.5",
       titleEn: "Cost-Benefit Analysis",
       titleCn: "成本效益与边际分析",
-      summary: "显性成本 vs 隐性成本、经济成本 vs 会计成本、沉没成本、净收益与边际决策法则 MB ≥ MC。",
+      summary: "学会像经济学家一样算账：显性+隐性=经济成本；“做不做”看总净收益，“做多少”看边际 MB ≥ MC；沉没成本不影响最优数量。",
+      quickCheck: {
+        q: "小测：自助餐入场费从 $25 涨到 $35（交完钱进场后随便吃）。入场费涨价会改变你吃几盘菜的最优决定吗？",
+        options: ["会，必须多吃两盘回本！", "不会，入场费是固定/沉没成本，不影响每一额外盘菜的 MB 和 MC"],
+        answer: 1,
+        explain: "纯正 AP 经济学思维！CED CBA-2.B.2 明确指出：固定成本/沉没成本不影响边际最优数量。理性人永远吃到下一盘的 MB = MC（免费续盘即 MU = 0）就停！"
+      },
       concepts: [
         {
           id: "c1-5-1",
           titleEn: "Explicit Costs, Implicit Costs & Economic Cost",
           titleCn: "显性成本、隐性成本与经济成本",
-          defEn: "Explicit costs require direct out-of-pocket monetary payments. Implicit costs are the non-monetary opportunity costs of using owned resources (such as forgone wages or forgone interest). Economic Cost = Explicit + Implicit.",
-          defCn: "显性成本 = 掏腰包花出去的真金白银（学费、房租、电影票）；隐性成本 = 没掏钱但放弃的机会收益（读大学放弃打工的年薪、用自有店铺放弃的租金）。",
-          formula: "Accounting Cost = Explicit Costs\nEconomic Cost   = Explicit Costs + Implicit Costs\nNet Benefit     = Total Benefit - Total Economic Cost",
-          trap: "课件铁律：From now on, all costs in Economics are automatically Economic Costs! 只要算经济利润或净收益，绝不能漏掉隐性成本。"
+          intuition: "你放弃年薪 $60,000 的工作自己开一家奶茶店，一年花了 $100,000 房租原料（真金白银掏出去 = 显性成本）。会计只记 $100,000，但经济学家会追问：“你不打工白白少赚的 $60,000 工资呢？（隐性成本）”——算上这笔隐性账，你的总经济成本其实是 $160,000！",
+          defEn: "Explicit costs are direct out-of-pocket monetary payments. Implicit costs are the opportunity costs of using owned resources (forgone wages, forgone rent/interest). Total Economic Cost = Explicit + Implicit.",
+          defCn: "只要进了微观经济学课堂，所有 Cost 默认指 Economic Cost（显性 + 隐性）！",
+          formula: "Accounting Cost = Explicit Costs\nEconomic Cost   = Explicit Costs + Implicit Costs\nTotal Net Benefit = Total Benefits − Total Economic Costs",
+          trap: "隐性成本别漏项：把自家房子拿来开店（放弃的租金）、动用自己存款进货（放弃的银行利息，注意是利息不是本金本身！）、自己辞职创业（放弃的年薪）都是隐性成本。"
         },
         {
           id: "c1-5-2",
-          titleEn: "Marginal Analysis (Thinking at the Margin)",
-          titleCn: "边际分析与最优决策法则",
-          defEn: "Marginal means 'additional' (one more unit). Rational decision-makers compare Marginal Benefit (MB) and Marginal Cost (MC). Continue doing an activity as long as MB ≥ MC; stop before MB < MC.",
-          defCn: "「边际（Marginal）」就是「多做一次/多买一个」带来的额外变化。只要多做一次的额外收益 ≥ 额外成本就继续做；一旦 MB < MC 立刻停手！",
-          formula: "MB > MC → 继续做 (Do more)\nMB = MC → 净收益最大化最优点 (Optimal quantity)\nMB < MC → 过量了，停止/减少 (Stop / Do less)",
-          example: "口渴喝水：第 3 杯 MB=6 > MC=5（喝！），第 4 杯 MB=5 < MC=6（不喝！）。离散表格找不到恰好相等时，选「最后一个满足 MB ≥ MC 的数量」。"
+          titleEn: "Either-Or Decisions vs. Marginal (" + "How Much" + ") Decisions",
+          titleCn: "「做不做」看总净收益 vs「做多少」看边际（CED 重点）",
+          intuition: "决定“要不要买这台游戏机”是二选一（Either-or），看总收益减总成本大不大于 0；但决定“今晚玩几小时游戏、喝几杯水、复习几小时”是“做多少（How much）”，必须一小时一小时问自己：再多做这 1 个单位，多赚的（MB）划不划算过代价（MC）？",
+          defEn: "CED CBA-1.B.2 & CBA-2.B: Decisions that cannot be broken into increments (either-or) are evaluated by comparing Total Benefits vs. Total Costs (maximizing Total Net Benefit). Incremental ('how much') decisions use Marginal Analysis: continue while MB ≥ MC, stop before MB < MC.",
+          defCn: "边际决策黄金准则：",
+          formula: "• 二选一决策（Either-or）：选 Total Net Benefit (= TB − TC) 最大的方案\n• 数量决策（How much）：\n    MB > MC → 继续增加 (Net benefit 上升)\n    MB = MC → 最优数量 (Total Net Benefit 达到最大值！)\n    MB < MC → 过量了，立刻减少/停止",
+          trap: "CED 高频考点（CBA-2.B.2）：固定成本（Fixed / Sunk Costs，如健身房年卡费、自助餐门票）不会改变每一单位的 MC，因此「绝不改变」最优边际消费数量！"
         }
       ]
     },
@@ -208,72 +263,83 @@ window.AP_MICRO_DATA.unit1 = {
       id: "1.6",
       titleEn: "Marginal Analysis & Consumer Choice",
       titleCn: "效用最大化与消费者选择",
-      summary: "总效用 TU 与边际效用 MU、边际效用递减定律、单商品与双商品最优消费法则、预算线与价值悖论。",
+      summary: "AP 官方点名的 Unit 1 失分重灾区！手把手掌握总效用 TU 转边际效用 MU、边际效用递减、$MU_x/P_x = MU_y/P_y$ 表格实战与价格变化调整。",
+      quickCheck: {
+        q: "小测：你吃第 1 个冰淇淋 MU=30，第 2 个 MU=20，第 3 个 MU=10。从第 1 个吃到第 3 个，你的「总效用 TU」是在上升还是下降？",
+        options: ["下降，因为边际效用递减", "上升！（从 30 → 50 → 60，只要 MU > 0，TU 就还在增加）"],
+        answer: 1,
+        explain: "绝杀 AP 头号送命题！边际效用递减只是“涨得变慢了”，只要每一口还能带来正的满足感（MU > 0），总效用 TU 依然在不断变大！"
+      },
       concepts: [
         {
           id: "c1-6-1",
-          titleEn: "Total Utility, Marginal Utility & Diminishing Marginal Utility",
+          titleEn: "Total Utility (TU), Marginal Utility (MU) & Diminishing MU",
           titleCn: "总效用、边际效用与边际效用递减定律",
-          defEn: "Utility measures satisfaction (in utils). Marginal Utility (MU) is the additional satisfaction from consuming one more unit: MU = ΔTU / ΔQ. The Law of Diminishing Marginal Utility states that as consumption increases, the additional utility from each extra unit eventually decreases.",
-          defCn: "总效用（TU）= 所有单位边际效用之和；边际效用（MU）= 多吃一口新增的满足感。第一口汉堡最香，越吃越腻 → 边际效用递减。",
-          formula: "MU = ΔTU / ΔQ = TU(n) - TU(n-1)\n• 当 MU > 0 → TU 上升（即使 MU 在变小，TU 仍在上升！）\n• 当 MU = 0 → TU 达到最大值\n• 当 MU < 0 → TU 开始下降",
-          trap: "头号易错题：当边际效用递减（但仍为正数）时，总效用是在「减速上升」，不是下降！只有当 MU 变成负数时，TU 才下降。"
+          intuition: "大热天跑完 800 米喝冰可乐：第 1 口爽到飞起（+40 分），第 2 口很爽（+25 分），第 3 口还行（+10 分），第 4 口已经饱了（0 分，总爽度见顶 75 分！），硬灌第 5 口想吐（-10 分，总爽度掉回 65 分）。每一口新增的爽度越来越少，就是边际效用递减！",
+          defEn: "Total Utility (TU) is total satisfaction from consuming a given quantity. Marginal Utility (MU = ΔTU / ΔQ) is the extra satisfaction from one more unit. The Law of Diminishing Marginal Utility states that MU eventually decreases as more units are consumed.",
+          defCn: "考场经常「只给 TU 表」，第一步必须先自己拿相邻两行相减算出 MU：",
+          formula: "MU(n) = [TU(n) − TU(n−1)] ÷ ΔQ\n• 当 MU > 0 → TU 上升（减速上升）\n• 当 MU = 0 → TU 达到最大值（免费商品的停止点！）\n• 当 MU < 0 → TU 开始下降",
+          trap: "注意表格步长 ΔQ！如果表格给的是 Q=2 时 TU=40，Q=6 时 TU=120（步长不是 1 而是 4），则平均边际效用 MU = (120 − 40) ÷ (6 − 2) = 20 utils（课件 1.6 Slide 19 原题！）"
         },
         {
           id: "c1-6-2",
-          titleEn: "Utility Maximization Rules (1 Good vs. 2 Goods)",
-          titleCn: "效用最大化三大场景（核心计算！）",
-          defEn: "1) Free single good: consume until MU = 0. 2) Priced single good: consume until MU = P (or MB = MC). 3) Two goods with a budget constraint: allocate income so Marginal Utility per Dollar is equal across goods and the budget is exhausted.",
-          defCn: "双商品有预算约束时，买每一样东西都要算「性价比（每花 $1 换来的效用）」= MU / P，优先买 MU/P 更高的那个，直到预算花完且两者相等：",
-          formula: "Optimal Consumption Rule（最优消费法则）:\n  MU(x) / P(x)  =  MU(y) / P(y)   且   P(x)·Qx + P(y)·Qy = Income\n\n如果 MU(x)/P(x) > MU(y)/P(y)：说明 X 每美元更划算 → 多买 X，少买 Y！\n（随着多买 X，MUx 递减；少买 Y，MUy 递增，直到两者比值相等）",
-          example: "Mrs. Johnson 薯片($1, MU=12 → MU/P=12) vs 洋葱酱($2, MU=30 → MU/P=15)。洋葱酱性价比更高 → 减少薯片、增加洋葱酱！"
+          titleEn: "Utility Maximization Rule & Responding to Price Changes",
+          titleCn: "双商品最优消费法则（含价格变动与数值表解法）",
+          intuition: "你兜里有 $40，要买电影票（$10/张）和过山车（$5/次）。不能光看哪个好玩（MU），必须比「性价比」——每花 1 美元能换回多少快乐（MU ÷ Price）！每次掏钱都买性价比更高的那个，直到兜里钱花完、两样东西最后 1 美元带来的快乐相等！",
+          defEn: "To maximize total utility subject to a budget constraint, allocate income so that the Marginal Utility per Dollar spent on the last unit of each good is equal, and all income is spent: MUx / Px = MUy / Py.",
+          defCn: "AP 数值题「四步万能解法」（CED 官方重点要求掌握）：",
+          formula: "Step 1：如果表给的是 TU，先相邻相减算出每一行的 MU。\nStep 2：把每一行 MU 除以各自价格，算出两列 MU / P（每美元边际效用）。\nStep 3：拿着预算从大到小贪心挑选 MU / P 最高的单位，直到预算刚好花完！\nStep 4：核对最终组合是否满足 MUx/Px = MUy/Py 且 Px·Qx + Py·Qy = Income。\n\n【若价格变化】：假如 X 涨价（Px ↑）→ MUx/Px 立刻变小 (< MUy/Py) → 少买 X、多买 Y！",
+          example: "若当前薯片 MU/P = 12 < 洋葱酱 MU/P = 15 → 必须减少薯片（使薯片 MU 回升）、增加洋葱酱（使洋葱酱 MU 递减），直到两者 MU/P 重新相等！"
         },
         {
           id: "c1-6-3",
-          titleEn: "Budget Line & Paradox of Value",
-          titleCn: "预算线与价值悖论",
-          defEn: "A budget line shows all combinations of two goods a consumer can afford with a given income and prices. The Paradox of Value (Diamond-Water Paradox) explains why water is cheap despite high total utility: price reflects MARGINAL utility, not total utility.",
-          defCn: "预算线（Total Expenditure ≤ Income）内的点买得起，线外的点买不起。价值悖论：水对生命至关重要（总效用极大），但因为太充裕，最后一口水的边际效用接近 0，所以价格便宜；钻石极稀缺，边际效用极高，所以昂贵。"
+          titleEn: "Budget Line & Paradox of Value (Water vs. Diamonds)",
+          titleCn: "预算线与价值悖论（水与钻石）",
+          intuition: "水能救命却才卖 $1，钻石不能吃不能喝却卖 $5,000——因为市场价格看的是「你手里多拿最后那一单位有多稀罕（边际效用 MU）」，而不是「这东西总共有多重要（总效用 TU）」！水太常见了，多一杯的 MU 几乎是 0；钻石太罕见，多一颗的 MU 极高。",
+          defEn: "A budget line shows all combinations of two goods affordable with a fixed income and prices (Px·Qx + Py·Qy = Income). The Paradox of Value is resolved because willingness to pay depends on MARGINAL utility, not total utility.",
+          defCn: "预算线斜率 = −Px / Py；收入增加时预算线平行外移；单品降价时预算线绕另一轴向外旋转（买得起更多）。"
         }
       ]
     }
   ],
 
   flashcards: [
-    { id: "fc-1", topic: "1.1", term: "Scarcity", cn: "稀缺性", defEn: "The basic economic problem that arises because people have unlimited wants but limited resources.", tip: "永恒存在 ≠ 短期短缺 (Shortage)" },
+    { id: "fc-1", topic: "1.1", term: "Scarcity", cn: "稀缺性", defEn: "The basic economic problem that arises because people have unlimited wants but limited resources.", tip: "永恒存在 ≠ 短期短缺 (Shortage)；已有知识等非竞争品不稀缺" },
     { id: "fc-2", topic: "1.1", term: "Trade-off", cn: "权衡利弊", defEn: "ALL the alternatives that are sacrificed whenever a decision is made.", tip: "包含被放弃的「全部」选项" },
     { id: "fc-3", topic: "1.1", term: "Opportunity Cost", cn: "机会成本", defEn: "The value of the NEXT BEST alternative given up when making a choice (financial or nonfinancial).", tip: "只算「次优的那一个」，不算沉没成本！" },
-    { id: "fc-4", topic: "1.1", term: "Sunk Cost", cn: "沉没成本", defEn: "A cost that has already been incurred and cannot be recovered; should be ignored in marginal decisions.", tip: "例如不能退的球赛门票，做选择时直接忽略" },
-    { id: "fc-5", topic: "1.1", term: "Factors of Production", cn: "四大生产要素", defEn: "Land (rent), Labor (wages), Capital — physical & human (interest), and Entrepreneurship (profit).", tip: "Money/现金不是经济学意义上的 Capital！" },
-    { id: "fc-6", topic: "1.1", term: "Physical vs. Human Capital", cn: "实物资本 vs 人力资本", defEn: "Physical capital = tools, machines, factories. Human capital = knowledge, education, and skills of workers.", tip: "两者提升都能使 PPC 向外移动" },
-    { id: "fc-7", topic: "1.1", term: "Positive Statement", cn: "实证陈述", defEn: "Objective, fact-based statement about 'what is' that can be tested or verified with data.", tip: "哪怕事实本身说错了，只要可验证就是 Positive" },
+    { id: "fc-4", topic: "1.1", term: "Sunk Cost", cn: "沉没成本", defEn: "A cost that has already been incurred and cannot be recovered; does NOT affect optimal marginal quantity.", tip: "例如不能退的球赛门票、自助餐入场费，决策时直接忽略" },
+    { id: "fc-5", topic: "1.1", term: "Factors of Production", cn: "四大生产要素", defEn: "Land (rent), Labor (wages), Capital — physical & human (interest), and Entrepreneurship (profit).", tip: "Money/现金/股票都不是经济学里的 Capital！" },
+    { id: "fc-6", topic: "1.1", term: "Physical vs. Human Capital", cn: "实物资本 vs 人力资本", defEn: "Physical capital = tools, machines, factories. Human capital = knowledge, education, and skills of workers.", tip: "两者提升都能使 PPC 向外移动（经济增长）" },
+    { id: "fc-7", topic: "1.1", term: "Positive Statement", cn: "实证陈述", defEn: "Objective, fact-based statement about 'what is' that can be tested or verified with data.", tip: "哪怕事实本身说错了，只要能用数据验证真假就是 Positive" },
     { id: "fc-8", topic: "1.1", term: "Normative Statement", cn: "规范陈述", defEn: "Subjective opinion or value judgment about 'what ought to be' (cannot be proven true or false).", tip: "标志词：should, ought to, best, fair, more harmful" },
-    { id: "fc-9", topic: "1.2", term: "Three Basic Economic Questions", cn: "三大基本经济问题", defEn: "What to produce? How to produce? For whom to produce?", tip: "所有经济体制本质上都是回答这三个问题的不同方案" },
-    { id: "fc-10", topic: "1.2", term: "Market Economy", cn: "市场经济", defEn: "Resources are privately owned; prices, competition, and self-interest guide allocation.", tip: "关键词：free, competition, price signal, innovation" },
-    { id: "fc-11", topic: "1.2", term: "Command Economy", cn: "计划经济", defEn: "A central government owns major resources and makes production and distribution decisions via planning.", tip: "关键词：centralized, planning, government control" },
+    { id: "fc-9", topic: "1.2", term: "Three Basic Economic Questions", cn: "三大基本经济问题", defEn: "What to produce? How to produce? For whom to produce (who consumes)?", tip: "所有经济体制本质上都是回答这三个问题的不同方案" },
+    { id: "fc-10", topic: "1.2", term: "Market Economy", cn: "市场经济", defEn: "Resources are privately owned; prices, competition, and profit incentives guide allocation.", tip: "关键词：free, private property, competition, price signal" },
+    { id: "fc-11", topic: "1.2", term: "Command Economy", cn: "计划经济", defEn: "A central government owns major resources and makes production and distribution decisions via planning.", tip: "关键词：centralized, planning, government control, quotas" },
     { id: "fc-12", topic: "1.3", term: "Production Possibilities Curve (PPC)", cn: "生产可能性曲线", defEn: "A graph showing the maximum combinations of two goods an economy can produce with fixed resources and technology.", tip: "线上=高效，线内=失业/低效，线外=不可达" },
     { id: "fc-13", topic: "1.3", term: "Productive Efficiency", cn: "生产效率", defEn: "Producing at any point ON the PPC; resources are fully employed with no waste.", tip: "PPC 曲线上所有点都满足生产效率" },
-    { id: "fc-14", topic: "1.3", term: "Allocative Efficiency", cn: "配置效率", defEn: "Producing the specific combination of goods on the PPC that society desires most (MB = MC).", tip: "最符合消费者偏好的那一个特定点" },
-    { id: "fc-15", topic: "1.3", term: "Law of Increasing Opportunity Cost", cn: "机会成本递增定律", defEn: "As more of one good is produced, the opportunity cost of producing each additional unit rises because resources are not equally adaptable.", tip: "导致 PPC 呈凹向原点（Bowed-out / Concave）" },
-    { id: "fc-16", topic: "1.3", term: "Constant Opportunity Cost", cn: "恒定机会成本", defEn: "When resources are perfectly substitutable between two goods, yielding a straight-line PPC.", tip: "直线 PPC = 斜率不变 = 机会成本恒定" },
-    { id: "fc-17", topic: "1.3", term: "Shifters of the PPC", cn: "PPC 移动因素", defEn: "1) Change in quantity or quality of resources; 2) Change in technology. (NOT price, demand, or unemployment!)", tip: "投资更多 Capital Goods → 未来 PPC 外移更大" },
+    { id: "fc-14", topic: "1.3", term: "Allocative Efficiency", cn: "配置效率", defEn: "Producing the ONE specific combination on the PPC that society desires most (MB = MC).", tip: "仅看普通 PPC 图无法看出哪点配置有效，需结合社会偏好" },
+    { id: "fc-15", topic: "1.3", term: "Law of Increasing Opportunity Cost", cn: "机会成本递增定律", defEn: "As more of one good is produced, the opportunity cost of each additional unit rises because resources are not equally adaptable.", tip: "导致 PPC 呈凹向原点（Bowed-out / Concave）" },
+    { id: "fc-16", topic: "1.3", term: "Constant vs. Decreasing OC Shapes", cn: "直线 vs 凸曲线形状", defEn: "Straight-line PPC = Constant OC (perfectly adaptable resources). Bowed-in (convex) PPC = Decreasing OC.", tip: "直线=恒定 OC，外凸=递增 OC，内凹=递减 OC" },
+    { id: "fc-17", topic: "1.3", term: "Shifters of the PPC", cn: "PPC 移动因素", defEn: "1) Change in quantity or quality of resources; 2) Change in technology. Outward = growth; Inward = contraction.", tip: "价格、口味、失业都【不会】移动 PPC！多造资本品→未来外移更大" },
     { id: "fc-18", topic: "1.4", term: "Absolute Advantage", cn: "绝对优势", defEn: "Ability to produce more output with the same resources, OR produce the same output with fewer inputs.", tip: "Output 比大，Input 比小" },
     { id: "fc-19", topic: "1.4", term: "Comparative Advantage", cn: "比较优势", defEn: "Ability to produce a good at a LOWER opportunity cost than another producer.", tip: "贸易与专业化的唯一基础；一国不可能两种商品都有比较优势" },
-    { id: "fc-20", topic: "1.4", term: "Output vs. Input OC Formula", cn: "产量题 vs 投入题公式", defEn: "Output: OC(X) = Other(Y) / Self(X). Input: OC(X) = Self(X) / Other(Y).", tip: "口诀：OOO (Output Other Over) / IOU (Input Other Under)" },
-    { id: "fc-21", topic: "1.4", term: "Terms of Trade (TOT)", cn: "贸易条件", defEn: "The agreed-upon exchange rate between two goods; mutually beneficial ONLY when it lies strictly between both nations' opportunity costs.", tip: "通过专业化与贸易，两国可以消费在各自 PPC 之外！" },
-    { id: "fc-22", topic: "1.5", term: "Explicit vs. Implicit Costs", cn: "显性成本 vs 隐性成本", defEn: "Explicit = direct cash outlay. Implicit = non-monetary opportunity cost of owned resources/time.", tip: "Economic Cost = Explicit + Implicit" },
-    { id: "fc-23", topic: "1.5", term: "Marginal Analysis Rule", cn: "边际分析法则", defEn: "Continue any activity while Marginal Benefit ≥ Marginal Cost (MB ≥ MC); stop before MB < MC.", tip: "Marginal = Additional（多做 1 单位的变化）" },
-    { id: "fc-24", topic: "1.6", term: "Law of Diminishing Marginal Utility", cn: "边际效用递减定律", defEn: "Each additional unit of a good consumed eventually provides less additional satisfaction (MU) than the previous unit.", tip: "MU > 0 时 TU 仍在上升；MU = 0 时 TU 最大" },
-    { id: "fc-25", topic: "1.6", term: "Optimal Consumption Rule", cn: "最优消费法则", defEn: "Maximize utility subject to a budget constraint when MUx / Px = MUy / Py and all income is spent.", tip: "哪边 MU/P 大就多买哪边，直到两边相等" },
-    { id: "fc-26", topic: "1.6", term: "Budget Line", cn: "预算线", defEn: "All combinations of two goods that exhaust a consumer's income given product prices.", tip: "公式：Px·Qx + Py·Qy = Income" },
-    { id: "fc-27", topic: "1.6", term: "Paradox of Value", cn: "价值悖论（水与钻石）", defEn: "Water has huge total utility yet is cheap, while diamonds are expensive — because market price depends on MARGINAL utility, not total utility.", tip: "价格看边际效用 MU，不看总效用 TU！" }
+    { id: "fc-20", topic: "1.4", term: "Output (OOO) vs. Input (IOU)", cn: "产量题 vs 投入题公式", defEn: "Output (or PPC intercepts): OC(X) = Other(Y) / Self(X). Input (hours/workers): OC(X) = Self(X) / Other(Y).", tip: "先看表头单位再动笔，永不搞反！" },
+    { id: "fc-21", topic: "1.4", term: "Terms of Trade (TOT)", cn: "贸易条件", defEn: "The agreed-upon exchange rate between two goods; mutually beneficial ONLY when strictly between both nations' opportunity costs.", tip: "贸易让双方【消费】在 PPC 之外，【生产】仍在 PPC 上" },
+    { id: "fc-22", topic: "1.5", term: "Explicit vs. Implicit Costs", cn: "显性成本 vs 隐性成本", defEn: "Explicit = direct cash outlay. Implicit = non-monetary opportunity cost of owned resources/time/forgone wages.", tip: "Economic Cost = Explicit + Implicit" },
+    { id: "fc-23", topic: "1.5", term: "Either-Or vs. Marginal Decision", cn: "整体决策 vs 边际决策", defEn: "Either-or (all or nothing) compares Total Benefit vs Total Cost; 'How much' compares Marginal Benefit ≥ Marginal Cost.", tip: "CED CBA-1.B.2 专属考点；固定/沉没成本不影响边际数量" },
+    { id: "fc-24", topic: "1.6", term: "Law of Diminishing Marginal Utility", cn: "边际效用递减定律", defEn: "Each additional unit of a good consumed eventually provides less additional satisfaction (MU) than the previous unit.", tip: "MU > 0 时 TU 仍在上升；MU = 0 时 TU 最大；MU < 0 时 TU 下降" },
+    { id: "fc-25", topic: "1.6", term: "Optimal Consumption Rule", cn: "最优消费法则", defEn: "Maximize utility subject to a budget constraint when MUx / Px = MUy / Py and all income is spent.", tip: "只给 TU 表时，第一步先相邻相减求 MU，再算 MU/P！" },
+    { id: "fc-26", topic: "1.6", term: "Budget Line", cn: "预算线", defEn: "All combinations of two goods that exhaust a consumer's income given product prices (Px·Qx + Py·Qy = Income).", tip: "单品涨价 → 该商品 MU/P 变小 → 减少购买该商品" },
+    { id: "fc-27", topic: "1.6", term: "Paradox of Value", cn: "价值悖论（水与钻石）", defEn: "Water has huge total utility yet is cheap, while diamonds are expensive — because price reflects MARGINAL utility, not total utility.", tip: "价格看边际效用 MU，不看总效用 TU！" }
   ],
 
   questions: [
+    // ===== Topic 1.1 (6题) =====
     {
       id: "q1",
       topic: "1.1",
-      difficulty: "基础",
+      level: 1,
+      difficulty: "Lv.1 基础过关",
       source: "老师课件 1.1 Slide 15",
       stemEn: "Suppose that you prefer reading a book you already own to watching TV, and that you prefer watching TV to listening to music. If these are your only three choices, what is the opportunity cost of reading?",
       stemCn: "假设你的偏好顺序为：看一本自己已有的书 > 看电视 > 听音乐。如果只有这三个选项，看书的机会成本是什么？",
@@ -285,46 +351,13 @@ window.AP_MICRO_DATA.unit1 = {
         "The price of the book"
       ],
       answer: 1,
-      explain: "机会成本（Opportunity Cost）是放弃选项中「次优的那一个（next best alternative）」。你放弃了看电视和听音乐（这两者合称 Trade-off），但其中更好的是看电视，所以答案是 B。书已经买了，书价是沉没成本（Sunk Cost），不计入机会成本。"
-    },
-    {
-      id: "q2",
-      topic: "1.1",
-      difficulty: "易错",
-      source: "老师课件 1.1 Slide 19",
-      stemEn: "A student has nothing to do on a Friday evening. She withdraws $5 from the $100 she has in a savings account and buys a present to take to a party, to which admission is free. What does this involve?",
-      stemCn: "一名学生周五晚上无事可做，从 $100 存款中取出 $5 买了一份礼物去参加免费入场的派对。这涉及怎样的机会成本？",
-      options: [
-        "An opportunity cost equal to $95",
-        "An opportunity cost equal to the next best good she could have bought for $5 (plus forgone interest)",
-        "No opportunity cost, as entrance to the party is free",
-        "No opportunity cost, as she had no better way of using her time",
-        "An opportunity cost equal to $105"
-      ],
-      answer: 1,
-      explain: "即使入场免费、时间闲置，她仍然花掉了 $5 现金！这 $5 本来可以买其他次优商品或继续留在账户赚取利息，因此存在机会成本，选 B。"
-    },
-    {
-      id: "q3",
-      topic: "1.1",
-      difficulty: "5分难题",
-      source: "老师课件 1.1 Slide 20 · 经典易错",
-      stemEn: "You have already bought a non-refundable ticket for a football match this Saturday evening. You then learn there is a rock concert at the same time. The concert ticket costs $40, and you value attending the concert at $50. What is the opportunity cost of going to the football match?",
-      stemCn: "你已经买了周六晚上的足球赛门票（不可退票）。随后得知同时间有一场摇滚音乐会，票价 $40，但你对音乐会的主观估值高达 $50。去看足球赛的机会成本是多少？",
-      options: [
-        "The price of the football match ticket",
-        "$40",
-        "$50",
-        "$10",
-        "$90"
-      ],
-      answer: 3,
-      explain: "【5 分必懂深度解析】① 足球赛门票已买且不能退 → Sunk Cost（沉没成本），绝不算入！② 你的次优选择是「买票去听音乐会」：如果去音乐会，你获得 $50 满足感，但必须掏 $40 买票，所以音乐会带给你的净价值（Net Benefit）= $50 − $40 = $10。③ 选择去看足球赛，你保留了本来要花的 $40，实际放弃的净收益正是 $10（D）。（提示：如果题目问「已经免费拿到音乐会票」时才是 $50，只要音乐会还得花 $40 买票，净放弃价值就是 $10！）"
+      explain: "机会成本（Opportunity Cost）是放弃选项中「次优的那一个（next best alternative）」。你放弃了看电视和听音乐（这两者合称 Trade-off），但排第 2 的是看电视，所以选 B。书已经买了，书价是沉没成本（Sunk Cost），不算。"
     },
     {
       id: "q4",
       topic: "1.1",
-      difficulty: "基础",
+      level: 1,
+      difficulty: "Lv.1 基础过关",
       source: "老师课件 1.1 Slide 34",
       stemEn: "Which of the following is a NORMATIVE economic statement?",
       stemCn: "以下哪一项属于「规范经济学（Normative）」陈述？",
@@ -341,8 +374,9 @@ window.AP_MICRO_DATA.unit1 = {
     {
       id: "q5",
       topic: "1.1",
-      difficulty: "基础",
-      source: "AP 经典考点",
+      level: 1,
+      difficulty: "Lv.1 基础过关",
+      source: "Krugman Module 1 · AP 经典",
       stemEn: "In economics, which of the following is considered a 'Capital' resource (factor of production)?",
       stemCn: "在经济学中，以下哪一项属于生产要素中的「资本（Capital）」？",
       options: [
@@ -353,12 +387,69 @@ window.AP_MICRO_DATA.unit1 = {
         "Shares of Apple stock traded on the NASDAQ"
       ],
       answer: 2,
-      explain: "经济学中的 Capital 指「用于生产其他商品的实物工具/机器/厂房（Physical Capital）」或「技能教育（Human Capital）」。A/B/E 都是金融资产或货币（Financial Capital / Money），不是生产要素；D 属于 Land（自然资源）。选 C！"
+      explain: "经济学中的 Capital 指「用于生产其他商品的实物工具/机器/厂房（Physical Capital）」或「技能教育（Human Capital）」。A/B/E 都是金融资产或货币（Money），不是生产要素；D 属于 Land（自然资源）。选 C！"
     },
+    {
+      id: "q25",
+      topic: "1.1",
+      level: 2,
+      difficulty: "Lv.2 AP 真题",
+      source: "2026 AP CED MKT-1.A",
+      stemEn: "Which of the following is generally NOT considered a scarce economic resource because it is non-rival in use (one person using it does not reduce the amount available for others)?",
+      stemCn: "以下哪一项由于具有「非竞争性」（一个人用不会让别人少用），通常不被视为稀缺经济资源？",
+      options: [
+        "Skilled software engineers",
+        "Freshwater reserves in an arid region",
+        "Established mathematical knowledge such as the Pythagorean theorem",
+        "Commercial farmland near a city",
+        "Factory assembly robots"
+      ],
+      answer: 2,
+      explain: "2026 AP CED 明确给出的例子！已确立的公开知识（established knowledge，如勾股定理）具有非竞争性，全球 80 亿人同时使用也不会变少，因此不属于稀缺资源。其余四项都是有限稀缺资源。选 C！"
+    },
+    {
+      id: "q2",
+      topic: "1.1",
+      level: 2,
+      difficulty: "Lv.2 AP 真题",
+      source: "老师课件 1.1 Slide 19",
+      stemEn: "A student has nothing to do on a Friday evening. She withdraws $5 from the $100 she has in a savings account and buys a present to take to a party, to which admission is free. What does this involve?",
+      stemCn: "一名学生周五晚上无事可做，从 $100 存款中取出 $5 买了一份礼物去参加免费入场的派对。这涉及怎样的机会成本？",
+      options: [
+        "An opportunity cost equal to $95",
+        "An opportunity cost equal to the next best good she could have bought for $5 (plus forgone interest)",
+        "No opportunity cost, as entrance to the party is free",
+        "No opportunity cost, as she had no better way of using her time",
+        "An opportunity cost equal to $105"
+      ],
+      answer: 1,
+      explain: "即使入场免费、时间闲置，她仍然花掉了 $5 现金！这 $5 本来可以买其他次优商品或继续留在账户赚取利息，因此存在机会成本，选 B。"
+    },
+    {
+      id: "q3",
+      topic: "1.1",
+      level: 3,
+      difficulty: "Lv.3 5分压轴",
+      source: "老师课件 1.1 Slide 20 · 经典易错",
+      stemEn: "You have already bought a non-refundable ticket for a football match this Saturday evening. You then learn there is a rock concert at the same time. The concert ticket costs $40, and you value attending the concert at $50. What is the opportunity cost of going to the football match?",
+      stemCn: "你已经买了周六晚上的足球赛门票（不可退票）。随后得知同时间有一场摇滚音乐会，票价 $40，但你对音乐会的主观估值高达 $50。去看足球赛的机会成本是多少？",
+      options: [
+        "The price of the football match ticket",
+        "$40",
+        "$50",
+        "$10",
+        "$90"
+      ],
+      answer: 3,
+      explain: "【5 分必懂深度解析】① 足球赛门票已买且不能退 → Sunk Cost（沉没成本），绝不算入！② 你的次优选择是「买票去听音乐会」：去音乐会获得 $50 价值但要付 $40，净收益 = $50 − $40 = $10。③ 选择看足球赛时，你省下了本来要花在音乐会上的 $40，实际放弃的净价值就是 $10（D）。"
+    },
+
+    // ===== Topic 1.2 (2题) =====
     {
       id: "q6",
       topic: "1.2",
-      difficulty: "基础",
+      level: 1,
+      difficulty: "Lv.1 基础过关",
       source: "老师课件 1.2 补充讲义",
       stemEn: "In a pure market (capitalist) economy, the three basic economic questions (what, how, and for whom to produce) are primarily answered by:",
       stemCn: "在纯粹的市场经济中，三个基本经济问题主要由什么来决定？",
@@ -370,12 +461,13 @@ window.AP_MICRO_DATA.unit1 = {
         "International trade organizations"
       ],
       answer: 2,
-      explain: "市场经济依靠价格信号（Price signals）、消费者主权（Consumer demand）以及追求利润最大化的企业竞争来配置资源，无需中央计划干预。选 C。"
+      explain: "市场经济依靠价格信号（Price signals）、消费者主权（Consumer demand）以及追求利润最大化的企业竞争来配置资源。选 C。"
     },
     {
       id: "q7",
       topic: "1.2",
-      difficulty: "中等",
+      level: 2,
+      difficulty: "Lv.2 AP 真题",
       source: "AP CED 1.2",
       stemEn: "Why do command economies frequently experience chronic shortages of consumer goods and slower innovation compared to market economies?",
       stemCn: "相比市场经济，计划经济为何常出现消费品长期短缺且创新较慢？",
@@ -387,12 +479,15 @@ window.AP_MICRO_DATA.unit1 = {
         "Command economies have too much private competition."
       ],
       answer: 1,
-      explain: "计划经济两大核心短板：① 信息难题（中央难以精准掌握千家万户的实时需求）；② 激励不足（缺少私有产权与利润回报，缺乏创新与降本增效动力）。选 B。"
+      explain: "计划经济两大短板：① 信息难题（中央难以实时掌握海量消费者需求）；② 激励不足（缺少私有产权与利润回报）。选 B。"
     },
+
+    // ===== Topic 1.3 (8题) =====
     {
       id: "q8",
       topic: "1.3",
-      difficulty: "基础",
+      level: 1,
+      difficulty: "Lv.1 基础过关",
       source: "AP 2012 真题 · 课件 1.3 Slide 33",
       stemEn: "Which of the following explains why a production possibilities curve is often represented as concave (bowed out) from the origin?",
       stemCn: "以下哪项解释了为什么生产可能性曲线（PPC）通常画成凹向原点（外凸）的形状？",
@@ -404,12 +499,13 @@ window.AP_MICRO_DATA.unit1 = {
         "Increasing opportunity cost"
       ],
       answer: 4,
-      explain: "AP 必考真题！PPC 凹向原点（bowed out）的直接原因是机会成本递增定律（Law of Increasing Opportunity Cost），背后的深层原因是资源具有专用性、不能完全无损替代（imperfect resource substitutability）。选 E。"
+      explain: "AP 必考真题！PPC 凹向原点（bowed out）的直接原因是机会成本递增定律（Increasing opportunity cost），背后原因是资源具有专用性、不能无损替代。选 E。"
     },
     {
       id: "q9",
       topic: "1.3",
-      difficulty: "基础",
+      level: 1,
+      difficulty: "Lv.1 基础过关",
       source: "老师课件 1.3 Slide 22",
       stemEn: "Assume that an economy produces televisions and shoes. Which of the following would cause the production possibilities curve for this economy to shift outward?",
       stemCn: "假设一个经济体生产电视和鞋子。以下哪项会导致该经济体的 PPC 向外移动？",
@@ -421,12 +517,13 @@ window.AP_MICRO_DATA.unit1 = {
         "A change in consumers' tastes in favor of televisions"
       ],
       answer: 0,
-      explain: "只有「资源数量/质量增加」或「技术进步」才能让 PPC 外移。A 劳动力增加属于资源增加；B/C 是价格变化，D/E 是需求与口味变化，均不能扩大生产能力。选 A。"
+      explain: "只有「资源数量/质量增加」或「技术进步」能让 PPC 外移。A 劳动力增加属于资源增加；B/C 是价格变化，D/E 是需求与口味变化，均不移 PPC。选 A。"
     },
     {
       id: "q10",
       topic: "1.3",
-      difficulty: "基础",
+      level: 1,
+      difficulty: "Lv.1 基础过关",
       source: "AP 2014 真题 · 课件 1.3 Slide 23",
       stemEn: "Improvements in technology for producing ALL goods must result in:",
       stemCn: "生产「所有商品」的技术都取得进步，必然导致：",
@@ -443,7 +540,8 @@ window.AP_MICRO_DATA.unit1 = {
     {
       id: "q11",
       topic: "1.3",
-      difficulty: "中等",
+      level: 2,
+      difficulty: "Lv.2 AP 真题",
       source: "老师课件 1.3 Slide 16 & 21",
       stemEn: "An economy produces pizzas and computers. If there is a technological breakthrough ONLY in pizza ovens, how will the PPC change?",
       stemCn: "某经济体生产披萨和电脑。如果「仅在披萨烤箱」上发生技术突破，PPC 会如何变化？",
@@ -455,29 +553,13 @@ window.AP_MICRO_DATA.unit1 = {
         "There is no change to the PPC."
       ],
       answer: 1,
-      explain: "单项技术进步只提高披萨的最大产量，如果把所有资源用来造电脑，最大产量不变！因此 PPC 在披萨轴上向外旋转（pivots/rotates outward），电脑轴截距不动。选 B。"
-    },
-    {
-      id: "q12",
-      topic: "1.3",
-      difficulty: "5分必考",
-      source: "老师课件 1.3 Slide 18 · AP 高频",
-      stemEn: "Country A and Country B currently have identical PPCs for Capital Goods and Consumer Goods. Country A chooses to produce mostly Capital Goods, while Country B chooses to produce mostly Consumer Goods. Which statement is true about future economic growth?",
-      stemCn: "A 国和 B 国目前拥有完全相同的 PPC（横纵轴为资本品与消费品）。A 国选择多造资本品，B 国选择多造消费品。关于未来经济增长，哪项正确？",
-      options: [
-        "Country B will experience greater future economic growth because its citizens are happier today.",
-        "Country A will experience greater outward shift of its PPC in the future because it accumulates more productive capital.",
-        "Both countries will experience identical future economic growth since they start on the same PPC.",
-        "Country A is currently operating inefficiently inside its PPC.",
-        "Country B's PPC will shift inward immediately."
-      ],
-      answer: 1,
-      explain: "AP 5 分必考点！资本品（Capital Goods，如机器、厂房、基础设施）本身就是未来的生产要素。今天牺牲部分消费品、多生产资本品的国家（A 国），未来拥有的资本存量更多，因此 PPC 向外移动的幅度更大！选 B。"
+      explain: "单项技术进步只提高披萨最大产量，如果把全部资源用来造电脑，最大产量不变！因此 PPC 在披萨轴上向外旋转，电脑轴截距不动。选 B。"
     },
     {
       id: "q13",
       topic: "1.3",
-      difficulty: "易错",
+      level: 2,
+      difficulty: "Lv.2 AP 真题",
       source: "老师课件 1.3 Slide 21 #6",
       stemEn: "During a severe recession, many workers become unemployed and factories sit idle. How is this best represented on a Production Possibilities Curve?",
       stemCn: "在严重经济衰退期间，大批工人失业、工厂闲置。这在 PPC 图上最准确地表示为：",
@@ -489,29 +571,69 @@ window.AP_MICRO_DATA.unit1 = {
         "A point OUTSIDE the PPC"
       ],
       answer: 2,
-      explain: "核心易错点！工人还在国内、工厂还在，只是「暂时没被充分利用」，国家的潜在最大产能并没有消失！所以 PPC 曲线本身不移动，而是经济运行点从曲线上掉进了「曲线内部（inside the PPC）」。选 C。"
+      explain: "核心易错点！工人和工厂还在，只是暂时闲置，潜在最大产能没消失！所以 PPC 曲线本身不移动，而是运行点从曲线上掉进「曲线内部（inside the PPC）」。选 C。"
     },
     {
-      id: "q14",
-      topic: "1.4",
-      difficulty: "中等",
-      source: "AP 真题 · 课件 1.4 Slide 11",
-      stemEn: "A professor hires two aides to read student papers and type lecture notes. Ben can read 1 page/min OR type 50 words/min. Ann can read 3 pages/min OR type 60 words/min. Which of the following is true?",
-      stemCn: "教授雇了两名助教：Ben 每分钟读 1 页论文或打 50 个字；Ann 每分钟读 3 页论文或打 60 个字。以下哪项正确？",
+      id: "q26",
+      topic: "1.3",
+      level: 2,
+      difficulty: "Lv.2 AP 真题",
+      source: "AP CED MKT-1.C.1c 表格计算",
+      stemEn: "PPC table: Point A = (0 Cars, 100 Bikes); Point B = (10 Cars, 80 Bikes); Point C = (20 Cars, 50 Bikes). What is the PER-UNIT opportunity cost of producing a Car when moving from Point B to Point C?",
+      stemCn: "PPC 组合表：A(0 车, 100 自行车)、B(10 车, 80 自行车)、C(20 车, 50 自行车)。从 B 移动到 C 时，每多造「1 辆汽车」的单位机会成本是多少？",
       options: [
-        "Ann has a comparative advantage in reading papers, and Ben has a comparative advantage in typing notes.",
-        "Ann has an absolute advantage in reading papers, and Ben has an absolute advantage in typing notes.",
-        "Ben has a comparative advantage in reading papers, and Ann has a comparative advantage in typing notes.",
-        "Ann has a comparative advantage in both reading papers and typing notes.",
-        "Ben has an absolute advantage in both tasks."
+        "30 bikes",
+        "3 bikes",
+        "2 bikes",
+        "1/3 of a bike",
+        "50 bikes"
       ],
-      answer: 0,
-      explain: "这是典型的 Output（每分钟产量）题！① 绝对优势：Ann 在两项都比 Ben 高（3>1 且 60>50），Ann 占双绝对优势。② 算机会成本（Other Over）：读 1 页论文的 OC：Ben = 50/1 = 50 字，Ann = 60/3 = 20 字 → Ann 读论文成本更低（比较优势在读论文）！打 1 个字的 OC：Ben = 1/50 = 0.02 页，Ann = 3/60 = 0.05 页 → Ben 打字成本更低（比较优势在打字）！选 A。"
+      answer: 1,
+      explain: "审题抓关键词「PER-UNIT（每单位）」！从 B(10, 80) 到 C(20, 50)：汽车增加 ΔX = 10 辆，自行车减少 ΔY = 30 辆。总机会成本是 30 辆自行车，但每造 1 辆车的单位机会成本 = 30 ÷ 10 = 3 辆自行车！选 B（A 项是经典总成本干扰项）。"
     },
+    {
+      id: "q27",
+      topic: "1.3",
+      level: 2,
+      difficulty: "Lv.2 AP 真题",
+      source: "2026 AP CED MKT-1.C.3",
+      stemEn: "If an economy's PPC is drawn as a straight line (linear) rather than bowed out, what must be true about its resources?",
+      stemCn: "如果一个经济体的 PPC 被画成一条「直线」而不是外凸曲线，说明其资源一定具有什么特征？",
+      options: [
+        "Resources are unlimited and scarcity does not exist.",
+        "Resources are equally adaptable (perfectly substitutable) in producing both goods, causing constant opportunity cost.",
+        "The economy is suffering from high unemployment.",
+        "Opportunity cost increases as more of either good is produced.",
+        "Technology is improving every year."
+      ],
+      answer: 1,
+      explain: "直线 PPC ↔ 斜率处处相同 ↔ 恒定机会成本（Constant opportunity cost）↔ 生产两种商品的资源完全可替代（equally adaptable）。顺便记住：凹向原点=递增 OC，凸向原点=递减 OC！选 B。"
+    },
+    {
+      id: "q12",
+      topic: "1.3",
+      level: 3,
+      difficulty: "Lv.3 5分压轴",
+      source: "老师课件 1.3 Slide 18 · Krugman Module 3",
+      stemEn: "Country A and Country B currently have identical PPCs for Capital Goods and Consumer Goods. Country A chooses to produce mostly Capital Goods, while Country B chooses to produce mostly Consumer Goods. Which statement is true about future economic growth?",
+      stemCn: "A 国和 B 国目前拥有完全相同的 PPC（资本品与消费品）。A 国选择多造资本品，B 国选择多造消费品。关于未来经济增长，哪项正确？",
+      options: [
+        "Country B will experience greater future economic growth because its citizens are happier today.",
+        "Country A will experience greater outward shift of its PPC in the future because it accumulates more productive capital.",
+        "Both countries will experience identical future economic growth since they start on the same PPC.",
+        "Country A is currently operating inefficiently inside its PPC.",
+        "Country B's PPC will shift inward immediately."
+      ],
+      answer: 1,
+      explain: "AP 5 分必考点！资本品（机器、厂房、设备）本身是未来的生产要素。今天牺牲部分消费品、多生产资本品的国家（A 国），未来资本存量更丰厚，PPC 外移幅度更大！选 B。"
+    },
+
+    // ===== Topic 1.4 (7题) =====
     {
       id: "q15",
       topic: "1.4",
-      difficulty: "中等",
+      level: 1,
+      difficulty: "Lv.1 基础过关",
       source: "老师课件 1.4 Slide 17",
       stemEn: "With the same time and resources, Kim can write 10 articles OR complete 5 worksheets. Leah can write 3 articles OR complete 9 worksheets. Which statement is TRUE?",
       stemCn: "同等时间与资源下，Kim 能写 10 篇文章或做 5 份工作表；Leah 能写 3 篇文章或做 9 份工作表。以下哪项正确？",
@@ -523,46 +645,13 @@ window.AP_MICRO_DATA.unit1 = {
         "Kim has a comparative advantage in worksheets."
       ],
       answer: 2,
-      explain: "Output 题：绝对优势方面，Kim 文章更强（10>3），Leah 工作表更强（9>5）。算机会成本：写 1 篇文章的 OC：Kim = 5/10 = 0.5 工作表；Leah = 9/3 = 3 工作表。0.5 < 3，所以 Kim 在文章上有比较优势（同时 Leah 在工作表上有比较优势）。选 C！"
-    },
-    {
-      id: "q16",
-      topic: "1.4",
-      difficulty: "易错必考",
-      source: "老师课件 1.4 Slide 15 · Input 题专练",
-      stemEn: "INPUT table (labor hours required to produce 1 unit): China needs 8 hours for 1 Rice or 16 hours for 1 Cloth. The U.S. needs 4 hours for 1 Rice or 6 hours for 1 Cloth. Who has the comparative advantage in Rice, and what is China's OC of 1 Rice?",
-      stemCn: "【投入题 Input】生产 1 单位所需工时：中国造 1 米需 8h、1 布需 16h；美国造 1 米需 4h、1 布需 6h。谁在「米」上有比较优势？中国 1 米的机会成本是多少？",
-      options: [
-        "China has CA in Rice; China's OC of 1 Rice = 0.5 Cloth",
-        "U.S. has CA in Rice; China's OC of 1 Rice = 2 Cloth",
-        "China has CA in Rice; China's OC of 1 Rice = 2 Cloth",
-        "U.S. has CA in Rice; China's OC of 1 Rice = 0.5 Cloth",
-        "Neither country has a comparative advantage."
-      ],
-      answer: 0,
-      explain: "警惕！这是 INPUT（所需小时）题，公式是 OC(X) = X投入 ÷ Y投入（Self Over Other）！中国 1 米 OC = 8 ÷ 16 = 0.5 布；美国 1 米 OC = 4 ÷ 6 = 0.67 布。因为 0.5 < 0.67，尽管美国绝对时间更短（4h < 8h），但中国在「米」上机会成本更低 → 中国在米上有比较优势！选 A。"
-    },
-    {
-      id: "q17",
-      topic: "1.4",
-      difficulty: "5分核心",
-      source: "AP 真题 · 课件 1.4 Slide 24",
-      stemEn: "In a single day, Robert can pick either 8 palm leaves OR 4 coconuts. Frank can pick either 12 palm leaves OR 2 coconuts. Which Terms of Trade would benefit BOTH Robert and Frank?",
-      stemCn: "一天内，Robert 可摘 8 片棕榈叶或 4 个椰子；Frank 可摘 12 片棕榈叶或 2 个椰子。以下哪个贸易条件能让双方都获益？",
-      options: [
-        "1 coconut for 1 palm leaf",
-        "1 coconut for 2 palm leaves",
-        "1 coconut for 3 palm leaves",
-        "1 coconut for 7 palm leaves",
-        "Trade cannot benefit both because neither has a comparative advantage."
-      ],
-      answer: 2,
-      explain: "Output 题算 1 椰子的机会成本：① Robert：OC(1 coconut) = 8/4 = 2 palm leaves（更低 → Robert 专攻椰子，卖价必须 > 2 片叶）。② Frank：OC(1 coconut) = 12/2 = 6 palm leaves（买椰子价格必须 < 6 片叶）。③ 互利区间：2 < TOT < 6 palm leaves per coconut。只有 C（1 椰子换 3 片棕榈叶）严格落在此区间！选 C。"
+      explain: "Output 题（OOO）：写 1 篇文章的 OC：Kim = 5/10 = 0.5 工作表；Leah = 9/3 = 3 工作表。0.5 < 3，所以 Kim 在文章上有比较优势（同时 Leah 在工作表上有比较优势）。选 C！"
     },
     {
       id: "q18",
       topic: "1.4",
-      difficulty: "中等",
+      level: 1,
+      difficulty: "Lv.1 基础过关",
       source: "老师课件 1.4 Slide 26",
       stemEn: "When two countries specialize according to comparative advantage and engage in mutually beneficial trade, each country can:",
       stemCn: "当两国按比较优势专业化并进行互利贸易时，每个国家都能：",
@@ -574,29 +663,105 @@ window.AP_MICRO_DATA.unit1 = {
         "Gain absolute advantage in all goods"
       ],
       answer: 2,
-      explain: "AP 超级高频区分词：专业化与贸易「不会移动 PPC 本身」，各国「生产点（Production）」依然在自己的 PPC 上（甚至端点），但「消费点（Consumption）」可以突破到自己 PPC 之外！选 C。"
+      explain: "AP 超级高频区分词：专业化与贸易不移动 PPC 本身，各国「生产点」仍在 PPC 上，但「消费点（Consume）」能突破到自己 PPC 之外！选 C。"
     },
     {
-      id: "q19",
-      topic: "1.5",
-      difficulty: "中等",
-      source: "老师课件 1.5 Slide 4–6",
-      stemEn: "Alex quits a job paying $60,000/year to open a bakery. In year one, revenue is $150,000, explicit costs (rent, flour, staff) are $100,000, and Alex also uses $20,000 of personal savings that previously earned 5% interest ($1,000/year). What is Alex's total ECONOMIC cost?",
-      stemCn: "Alex 辞掉年薪 $60,000 的工作开面包店。第一年营收 $150,000，显性成本（房租原料人工）$100,000，还动用了原本每年赚 $1,000 利息的个人存款。Alex 的总「经济成本」是多少？",
+      id: "q14",
+      topic: "1.4",
+      level: 2,
+      difficulty: "Lv.2 AP 真题",
+      source: "AP 真题 · 课件 1.4 Slide 11",
+      stemEn: "A professor hires two aides to read student papers and type lecture notes. Ben can read 1 page/min OR type 50 words/min. Ann can read 3 pages/min OR type 60 words/min. Which of the following is true?",
+      stemCn: "教授雇了两名助教：Ben 每分钟读 1 页论文或打 50 个字；Ann 每分钟读 3 页论文或打 60 个字。以下哪项正确？",
       options: [
-        "$100,000",
-        "$120,000",
-        "$160,000",
-        "$161,000",
-        "$180,000"
+        "Ann has a comparative advantage in reading papers, and Ben has a comparative advantage in typing notes.",
+        "Ann has an absolute advantage in reading papers, and Ben has an absolute advantage in typing notes.",
+        "Ben has a comparative advantage in reading papers, and Ann has a comparative advantage in typing notes.",
+        "Ann has a comparative advantage in both reading papers and typing notes.",
+        "Ben has an absolute advantage in both tasks."
       ],
-      answer: 3,
-      explain: "Economic Cost = Explicit Costs ($100,000) + Implicit Costs（放弃的年薪 $60,000 + 放弃的利息 $1,000）= $161,000！（注意：$20,000 本金本身还在店里/转化为资产，真正放弃的隐性机会成本是它的利息 $1,000，而不是 $20,000 全部）。选 D。"
+      answer: 0,
+      explain: "Output 题：Ann 占双绝对优势（3>1 且 60>50）。算 OC（Other Over）：读 1 页论文的 OC：Ben = 50/1 = 50 字，Ann = 60/3 = 20 字 → Ann 读论文成本更低（比较优势在读论文），Ben 比较优势在打字！选 A。"
     },
+    {
+      id: "q16",
+      topic: "1.4",
+      level: 2,
+      difficulty: "Lv.2 AP 真题",
+      source: "老师课件 1.4 Slide 15 · Input 题",
+      stemEn: "INPUT table (labor hours required to produce 1 unit): China needs 8 hours for 1 Rice or 16 hours for 1 Cloth. The U.S. needs 4 hours for 1 Rice or 6 hours for 1 Cloth. Who has the comparative advantage in Rice, and what is China's OC of 1 Rice?",
+      stemCn: "【投入题 Input】生产 1 单位所需工时：中国造 1 米需 8h、1 布需 16h；美国造 1 米需 4h、1 布需 6h。谁在「米」上有比较优势？中国 1 米的机会成本是多少？",
+      options: [
+        "China has CA in Rice; China's OC of 1 Rice = 0.5 Cloth",
+        "U.S. has CA in Rice; China's OC of 1 Rice = 2 Cloth",
+        "China has CA in Rice; China's OC of 1 Rice = 2 Cloth",
+        "U.S. has CA in Rice; China's OC of 1 Rice = 0.5 Cloth",
+        "Neither country has a comparative advantage."
+      ],
+      answer: 0,
+      explain: "INPUT（所需小时）题用 IOU（Self Over Other）！中国 1 米 OC = 8 ÷ 16 = 0.5 布；美国 1 米 OC = 4 ÷ 6 = 0.67 布。因为 0.5 < 0.67，中国在米上有比较优势！选 A。"
+    },
+    {
+      id: "q28",
+      topic: "1.4",
+      level: 2,
+      difficulty: "Lv.2 AP 真题",
+      source: "Krugman Module 4 原题 · Input 变式",
+      stemEn: "INPUT problem (workers needed per unit): In Italy, 1 car requires 8 workers and 1 ton of wine requires 2 workers. In the U.S., 1 car requires 6 workers and 1 ton of wine requires 3 workers. Who has the comparative advantage in Wine?",
+      stemCn: "【Krugman 教材 Input 变式】生产 1 单位所需工人数：意大利 1 辆车需 8 人、1 吨酒需 2 人；美国 1 辆车需 6 人、1 吨酒需 3 人。谁在「红酒」上有比较优势？",
+      options: [
+        "The U.S., because 3 > 2",
+        "Italy, because Italy's OC of 1 wine is 1/4 car vs. the U.S.'s 1/2 car",
+        "The U.S., because the U.S.'s OC of 1 wine is 2 cars vs. Italy's 4 cars",
+        "Italy, because Italy has an absolute advantage in both goods",
+        "Neither country can gain from trade"
+      ],
+      answer: 1,
+      explain: "Input 题巩固！用 IOU（自己投入 ÷ 对方投入）：1 吨酒的 OC：意大利 = 2 ÷ 8 = 1/4 辆车；美国 = 3 ÷ 6 = 1/2 辆车。意大利牺牲的车更少（1/4 < 1/2），所以意大利在红酒上有比较优势！选 B。"
+    },
+    {
+      id: "q17",
+      topic: "1.4",
+      level: 3,
+      difficulty: "Lv.3 5分压轴",
+      source: "AP 真题 · 课件 1.4 Slide 24",
+      stemEn: "In a single day, Robert can pick either 8 palm leaves OR 4 coconuts. Frank can pick either 12 palm leaves OR 2 coconuts. Which Terms of Trade would benefit BOTH Robert and Frank?",
+      stemCn: "一天内，Robert 可摘 8 片棕榈叶或 4 个椰子；Frank 可摘 12 片棕榈叶或 2 个椰子。以下哪个贸易条件能让双方都获益？",
+      options: [
+        "1 coconut for 1 palm leaf",
+        "1 coconut for 2 palm leaves",
+        "1 coconut for 3 palm leaves",
+        "1 coconut for 7 palm leaves",
+        "Trade cannot benefit both because neither has a comparative advantage."
+      ],
+      answer: 2,
+      explain: "Output 题算 1 椰子的 OC：Robert = 8/4 = 2 片棕榈叶；Frank = 12/2 = 6 片棕榈叶。互利区间严格落在 2 < TOT < 6 之间，只有 C（1 椰子换 3 片棕榈叶）双赢！选 C。"
+    },
+    {
+      id: "q29",
+      topic: "1.4",
+      level: 3,
+      difficulty: "Lv.3 5分压轴",
+      source: "Krugman Module 4 · PPC 截距读图题",
+      stemEn: "Two linear PPCs: Country Alpha's intercepts are 30 Apples (vertical) and 15 Bananas (horizontal). Country Beta's intercepts are 20 Apples (vertical) and 20 Bananas (horizontal). If both specialize and trade at 1 Banana = 1.5 Apples, what happens?",
+      stemCn: "两条直线 PPC 截距：Alpha 国纵轴 30 苹果、横轴 15 香蕉；Beta 国纵轴 20 苹果、横轴 20 香蕉。若按 1 香蕉 = 1.5 苹果交易，结果如何？",
+      options: [
+        "Alpha exports Bananas and both gain.",
+        "Beta exports Bananas and both gain because 1.5 Apples lies between 1 and 2 Apples.",
+        "Only Alpha gains because Beta's OC of a Banana is 2 Apples.",
+        "Neither country gains because 1.5 is outside the mutually beneficial range.",
+        "Alpha has comparative advantage in both goods."
+      ],
+      answer: 1,
+      explain: "PPC 截距直接当 Output 题算！1 根香蕉的 OC：Alpha = 30/15 = 2 苹果；Beta = 20/20 = 1 苹果。Beta 成本更低 → Beta 专产并出口香蕉（卖价需 > 1 苹果），Alpha 进口香蕉（买价需 < 2 苹果）。1.5 严格在 1 和 2 之间 → Beta 出口香蕉，双方双赢！选 B。"
+    },
+
+    // ===== Topic 1.5 (4题) =====
     {
       id: "q20",
       topic: "1.5",
-      difficulty: "基础",
+      level: 1,
+      difficulty: "Lv.1 基础过关",
       source: "老师课件 1.5 Slide 11",
       stemEn: "Thirsty drinker table — Drink 1: MB=9, MC=3 | Drink 2: MB=8, MC=4 | Drink 3: MB=6, MC=5 | Drink 4: MB=5, MC=6 | Drink 5: MB=2, MC=8. To maximize total net benefit, how many drinks should you consume?",
       stemCn: "口渴喝水边际表：第1杯 MB=9/MC=3；第2杯 8/4；第3杯 6/5；第4杯 5/6；第5杯 2/8。为了使总净收益最大化，你应该喝几杯？",
@@ -608,12 +773,69 @@ window.AP_MICRO_DATA.unit1 = {
         "5 drinks"
       ],
       answer: 2,
-      explain: "逐杯用边际法则判断：第1杯 9>3（净+6，喝）；第2杯 8>4（净+4，喝）；第3杯 6>5（净+1，喝）；第4杯 5<6（净-1，亏了不喝！）。因此在第 3 杯停手，总净收益达到最大 11。选 C。"
+      explain: "逐杯比 MB 与 MC：第1杯 9>3（喝），第2杯 8>4（喝），第3杯 6>5（喝），第4杯 5<6（亏了不喝！）。因此喝 3 杯净收益最大。选 C。"
     },
+    {
+      id: "q19",
+      topic: "1.5",
+      level: 2,
+      difficulty: "Lv.2 AP 真题",
+      source: "老师课件 1.5 Slide 4–6",
+      stemEn: "Alex quits a job paying $60,000/year to open a bakery. In year one, revenue is $150,000, explicit costs (rent, flour, staff) are $100,000, and Alex uses $20,000 of personal savings that previously earned 5% interest ($1,000/year). What is Alex's total ECONOMIC cost?",
+      stemCn: "Alex 辞掉年薪 $60,000 的工作开面包店。第一年营收 $150,000，显性成本 $100,000，还动用了原本每年赚 $1,000 利息的个人存款。Alex 的总「经济成本」是多少？",
+      options: [
+        "$100,000",
+        "$120,000",
+        "$160,000",
+        "$161,000",
+        "$180,000"
+      ],
+      answer: 3,
+      explain: "Economic Cost = Explicit ($100,000) + Implicit（放弃年薪 $60,000 + 放弃利息 $1,000）= $161,000！（$20,000 本金本身不算消耗掉的隐性成本，放弃的是它的 $1,000 利息）。选 D。"
+    },
+    {
+      id: "q30",
+      topic: "1.5",
+      level: 2,
+      difficulty: "Lv.2 AP 真题",
+      source: "2026 AP CED CBA-2.B.2",
+      stemEn: "Maya already paid a $25 non-refundable entry fee at an all-you-can-eat sushi buffet. Halfway through, she learns the restaurant just raised the entry fee to $35 for future customers. How should a rational consumer decide how many plates of sushi to eat?",
+      stemCn: "Maya 已经交了 $25 不能退的自助寿司入场费。吃到一半得知餐厅把入场费涨到了 $35。理性消费者该如何决定吃几盘寿司？",
+      options: [
+        "Eat until the total value of sushi exceeds $35.",
+        "Ignore the fixed entry fee (sunk cost) and eat until the marginal utility of the next plate equals zero.",
+        "Eat as many plates as physically possible even if marginal utility becomes negative.",
+        "Stop immediately because the entry fee increased.",
+        "Eat until average utility per dollar equals $25."
+      ],
+      answer: 1,
+      explain: "CED CBA-2.B.2 核心考点！入场费是已经花掉的固定/沉没成本（Sunk Cost），不影响多吃下一盘寿司的边际成本（MC = $0）。因此理性决策只看边际：吃到 MU = 0 时总效用最大！选 B。"
+    },
+    {
+      id: "q31",
+      topic: "1.5",
+      level: 2,
+      difficulty: "Lv.2 AP 真题",
+      source: "2026 AP CED CBA-1.B.2",
+      stemEn: "Which of the following is best described as an 'either-or' decision (evaluated via Total Benefit vs. Total Cost) rather than a 'how much' marginal decision?",
+      stemCn: "以下哪项最适合作为「二选一整体决策（比较总收益与总成本）」而不是「边际增量决策（做多少）」？",
+      options: [
+        "Deciding how many hours to study for tomorrow's AP exam",
+        "Deciding how many slices of pizza to buy at $3 per slice",
+        "Deciding whether to attend college next fall or take a full-time job",
+        "Deciding how many workers a bakery should hire this month",
+        "Deciding how many cups of coffee to drink during finals week"
+      ],
+      answer: 2,
+      explain: "CED CBA-1.B.2 明确区分：不能拆成“多做一点点”的整体互斥选项（如“上大学还是直接全职工作”）属于 either-or decision，需要对比 Total Benefits 与 Total Costs！其余四项都问 “how many”，属于边际分析。选 C。"
+    },
+
+    // ===== Topic 1.6 (7题) =====
     {
       id: "q21",
       topic: "1.6",
-      difficulty: "易错",
+      level: 1,
+      difficulty: "Lv.1 基础过关",
       source: "老师课件 1.6 Slide 16",
       stemEn: "According to the Law of Diminishing Marginal Utility, which of the following is TRUE?",
       stemCn: "根据边际效用递减定律，以下哪项是正确的？",
@@ -625,12 +847,13 @@ window.AP_MICRO_DATA.unit1 = {
         "Total utility is maximized when marginal utility is at its maximum."
       ],
       answer: 1,
-      explain: "边际效用递减指的是「每一额外单位带来的新增满足感（additional satisfaction）」最终会下降，选 B！注意 A 和 C 都是经典干扰项：只要 MU > 0，即使 MU 在下降，总效用 TU 依然在上升；TU 在 MU = 0 时达到最大。"
+      explain: "边际效用递减指的是「每一额外单位的新增满足感（additional satisfaction）」最终会下降，选 B！只要 MU > 0，即使 MU 在下降，总效用 TU 仍在上升；TU 在 MU = 0 时最大。"
     },
     {
       id: "q22",
       topic: "1.6",
-      difficulty: "基础",
+      level: 1,
+      difficulty: "Lv.1 基础过关",
       source: "老师课件 1.6 Slide 23",
       stemEn: "If a good is available completely free of charge (price = $0), a rational utility-maximizing consumer will consume it until:",
       stemCn: "如果一种商品完全免费，理性消费者会一直消费到什么时候停止？",
@@ -642,12 +865,31 @@ window.AP_MICRO_DATA.unit1 = {
         "Marginal utility is at its maximum"
       ],
       answer: 0,
-      explain: "免费意味着 MC = 0，消费到 MB = MC 即 MU = 0 时停止，此时总效用 TU 达到最高点；再多吃一口 MU 变负反而拉低总效用。选 A。"
+      explain: "免费意味着 MC = 0，消费到 MU = 0 时停止，此时总效用 TU 达到最高峰。选 A。"
+    },
+    {
+      id: "q32",
+      topic: "1.6",
+      level: 1,
+      difficulty: "Lv.1 基础过关",
+      source: "课件 1.6 Slide 41 · 价值悖论",
+      stemEn: "The 'Paradox of Value' asks why water (essential to life) is very cheap while diamonds (non-essential) are very expensive. Economists explain this because market price is determined by:",
+      stemCn: "「价值悖论」问为什么救命的水很便宜，而非必需的钻石很贵。经济学家的解释是：市场价格取决于：",
+      options: [
+        "Total utility rather than marginal utility",
+        "Marginal utility rather than total utility",
+        "Average fixed cost rather than marginal cost",
+        "Normative value judgments by the government",
+        "Absolute advantage in mining"
+      ],
+      answer: 1,
+      explain: "水虽然总效用（TU）极高，但因为随处可得，额外一杯水的边际效用（MU）极低，所以便宜；钻石稀缺、额外一颗的 MU 极高，所以昂贵！价格由边际效用决定，选 B。"
     },
     {
       id: "q23",
       topic: "1.6",
-      difficulty: "5分必考",
+      level: 2,
+      difficulty: "Lv.2 AP 真题",
       source: "AP 真题 · 课件 1.6 Slide 42",
       stemEn: "Mrs. Johnson spends her entire daily budget on potato chips ($1 each) and onion dip ($2 each). At her current bundle, MU of chips = 12 and MU of dip = 30. To maximize utility, Mrs. Johnson should:",
       stemCn: "Mrs. Johnson 把全部预算花在薯片（$1/包）和洋葱酱（$2/份）上。当前薯片 MU=12，洋葱酱 MU=30。她应该如何调整？",
@@ -659,12 +901,49 @@ window.AP_MICRO_DATA.unit1 = {
         "Increase both chips and dip until MU per dollar is equal."
       ],
       answer: 3,
-      explain: "算每美元边际效用：薯片 MU/P = 12 / $1 = 12 utils/$；洋葱酱 MU/P = 30 / $2 = 15 utils/$。因为 15 > 12，洋葱酱每花一美元更划算，且预算已花完（不能同时增加两者，排除 E），所以必须「减少薯片、增加洋葱酱」，直到 MUc/Pc = MUd/Pd！选 D。"
+      explain: "算每美元边际效用：薯片 MU/P = 12/$1 = 12；洋葱酱 MU/P = 30/$2 = 15。15 > 12 → 洋葱酱每美元更划算！预算已花完不能两者都买，所以减少薯片、增加洋葱酱直到 MU/P 相等。选 D。"
+    },
+    {
+      id: "q33",
+      topic: "1.6",
+      level: 3,
+      difficulty: "Lv.3 5分压轴",
+      source: "2026 AP CED 点名难点 · TU 表转 MU/P",
+      stemEn: "You have $10 to spend on Tacos ($2 each) and Drinks ($2 each). TOTAL UTILITY table — Tacos: 1st=20, 2nd=36, 3rd=46, 4th=52 | Drinks: 1st=18, 2nd=32, 3rd=40, 4th=44. What bundle maximizes your Total Utility?",
+      stemCn: "【AP 高频失分题：给 TU 表求最优组合】预算 $10，Taco（$2）与饮料（$2）的「总效用 TU」如下：Taco 1个=20, 2个=36, 3个=46, 4个=52；饮料 1杯=18, 2杯=32, 3杯=40, 4杯=44。哪种组合总效用最大？",
+      options: [
+        "4 Tacos and 1 Drink",
+        "3 Tacos and 2 Drinks",
+        "2 Tacos and 3 Drinks",
+        "1 Taco and 4 Drinks",
+        "5 Tacos and 0 Drinks"
+      ],
+      answer: 1,
+      explain: "【四步标准解法】① 先由 TU 相减算 MU：Taco 的 MU = [20, 16, 10, 6]；饮料的 MU = [18, 14, 8, 4]。② 两者单价都是 $2，算出 MU/P：Taco = [10, 8, 5, 3]；饮料 = [9, 7, 4, 2]。③ 预算 $10 可买 5 件，按 MU/P 从大到小选：Taco#1(10) → 饮料#1(9) → Taco#2(8) → 饮料#2(7) → Taco#3(5)！④ 最终组合 3 Tacos + 2 Drinks，总效用 = 46 + 32 = 78 utils（严格高于 2T+3D 的 76）。选 B！"
+    },
+    {
+      id: "q34",
+      topic: "1.6",
+      level: 3,
+      difficulty: "Lv.3 5分压轴",
+      source: "Krugman Module 51 · 价格变化衔接 Unit 2",
+      stemEn: "Sam is currently maximizing utility consuming Apples and Oranges, so MUa/Pa = MUo/Po. Suddenly, the price of Apples (Pa) RISES while income and Po stay constant. To restore utility maximization, Sam should:",
+      stemCn: "Sam 原本在苹果和橙子上达到了效用最大化（MUa/Pa = MUo/Po）。突然苹果涨价（Pa 上升），收入和橙子价格不变。为了重新达到效用最大化，Sam 应该：",
+      options: [
+        "Buy more apples and fewer oranges, because apples now cost more.",
+        "Buy fewer apples and more oranges, because MUa/Pa is now LESS than MUo/Po.",
+        "Buy the exact same bundle since marginal utility did not change.",
+        "Stop buying oranges completely.",
+        "Buy more of both goods."
+      ],
+      answer: 1,
+      explain: "超级漂亮的逻辑（直接连到 Unit 2 的需求定律）！Pa 上升 → 分母变大 → MUa/Pa 立刻变得小于 MUo/Po！也就是说苹果每美元变不划算了 → 理性消费者立刻「少买苹果、多买橙子」，随着少买苹果 MUa 回升，直到两者再次相等！选 B。"
     },
     {
       id: "q24",
       topic: "1.6",
-      difficulty: "5分压轴",
+      level: 3,
+      difficulty: "Lv.3 5分压轴",
       source: "AP 真题 · 课件 1.6 Slide 43",
       stemEn: "Let MUs be the marginal utility of a sandwich, MUh of a hot dog, Ps the price of a sandwich, and Ph the price of a hot dog. When the price of both goods is $0, Pat chooses a sandwich. When Pat has to pay, she chooses a hot dog. When Pat has to pay, which MUST be true?",
       stemCn: "设三明治与热狗的边际效用为 MUs、MUh，价格为 Ps、Ph。免费时 Pat 选三明治；付费时 Pat 选热狗。付费时以下哪项「必然成立」？",
@@ -676,7 +955,7 @@ window.AP_MICRO_DATA.unit1 = {
         "MUs = 0"
       ],
       answer: 3,
-      explain: "【AP 5 分神题推理】① 免费时选三明治 → 说明三明治本身更香：MUs > MUh。② 付费时改选热狗 → 说明热狗性价比更高：MUh / Ph > MUs / Ps，移项得 Ps / Ph > MUs / MUh。③ 因为 MUs / MUh > 1，所以必然推出 Ps / Ph > 1，即 Ps > Ph（三明治一定比热狗贵）！选 D！"
+      explain: "【AP 5 分神题推理】① 免费时选三明治 → 说明三明治本身更香：MUs > MUh。② 付费时改选热狗 → 说明热狗性价比更高：MUh / Ph > MUs / Ps，移项得 Ps / Ph > MUs / MUh > 1 → 必然推出 Ps > Ph（三明治一定比热狗贵）！选 D！"
     }
   ],
 
@@ -772,6 +1051,48 @@ window.AP_MICRO_DATA.unit1 = {
           qEn: "If both countries specialize completely and trade 15 Cars at 1 Car = 2 Wheat, explain why Country X's consumption bundle is now unattainable without trade.",
           qCn: "如果两国完全专业化并以 1 车 = 2 小麦交易 15 辆车，说明为何 X 国交易后的消费组合在无贸易时无法达到。",
           rubric: "1 分：X 国专产 60 吨小麦，用 30 吨小麦换回 15 辆车，最终消费 (30 Wheat, 15 Cars)。而在无贸易时，X 国自己造 15 辆车要花 45 吨小麦，最多只剩 15 吨小麦，(30, 15) 位于 X 国 PPC 之外！"
+        }
+      ]
+    },
+    {
+      id: "frq-3",
+      title: "FRQ #3 · Marginal Utility & Consumer Choice (TU Table)",
+      subtitle: "针对 CED 点名难点 1.6：从总效用表求 MU/P、找最优组合并应对涨价",
+      totalPoints: 5,
+      promptEn: "Leo has a daily budget of $12 to spend on Burgers ($4 each) and Fries ($2 each). His Total Utility (TU) from each good is shown below:",
+      promptCn: "Leo 每天有 $12 预算买汉堡（$4/个）和薯条（$2/份），总效用 TU 表如下：",
+      tableHtml: `
+        <table class="mini-table">
+          <thead><tr><th class="num">Quantity</th><th class="num">TU of Burgers ($4)</th><th class="num">TU of Fries ($2)</th></tr></thead>
+          <tbody>
+            <tr><td class="num">1</td><td class="num">32</td><td class="num">20</td></tr>
+            <tr><td class="num">2</td><td class="num">56</td><td class="num">34</td></tr>
+            <tr><td class="num">3</td><td class="num">72</td><td class="num">42</td></tr>
+            <tr><td class="num">4</td><td class="num">80</td><td class="num">46</td></tr>
+          </tbody>
+        </table>
+      `,
+      parts: [
+        {
+          label: "(a)",
+          points: 1,
+          qEn: "Calculate the marginal utility (MU) of the 2nd Burger and the 2nd order of Fries.",
+          qCn: "计算第 2 个汉堡和第 2 份薯条的边际效用（MU）。",
+          rubric: "1 分：第 2 个汉堡 MU = 56 − 32 = 24 utils；第 2 份薯条 MU = 34 − 20 = 14 utils。"
+        },
+        {
+          label: "(b)",
+          points: 2,
+          qEn: "Find Leo's utility-maximizing combination of Burgers and Fries with his $12 budget. Show your MU/P comparison.",
+          qCn: "找出 $12 预算下使 Leo 总效用最大的汉堡与薯条组合，写出 MU/P 比较过程。",
+          rubric: "1 分：答出 2 Burgers and 2 Fries（花费 2×$4 + 2×$2 = $12，总效用 56 + 34 = 90 utils）。1 分：过程——汉堡 MU/P 依次为 8, 6, 4, 2；薯条 MU/P 依次为 10, 7, 4, 2。按最大 MU/P 顺序买：薯条#1(10)→汉堡#1(8)→薯条#2(7)→汉堡#2(6)，刚好花完 $12（若选第 3 份薯条 MU/P=4，总效用不如买第 2 个汉堡的 6）。"
+        },
+        {
+          label: "(c)",
+          points: 2,
+          qEn: "Now suppose the price of Fries rises to $4 while income stays $12. Explain how Leo's marginal utility per dollar changes and how he should adjust his consumption of Fries.",
+          qCn: "现在假设薯条涨价到 $4，收入仍为 $12。解释薯条每美元边际效用如何变化，以及 Leo 应如何调整薯条消费量。",
+          rubric: "1 分：薯条价格上涨导致 MU(Fries)/P(Fries) 下降（例如第 2 份薯条 MU/P 从 7 降到 3.5）。1 分：因此薯条每美元边际效用低于汉堡，Leo 应减少薯条的消费量（转向多买汉堡）。"
         }
       ]
     }
