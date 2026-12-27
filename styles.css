@@ -1652,3 +1652,62 @@ body.en-mode .cn-inline {
   align-items: center;
   margin-bottom: 14px;
 }
+
+/* ================= v4.0 期末综合混考入口与卡片 ================= */
+.final-exam-btn {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  padding: 10px 11px;
+  border-radius: 10px;
+  border: 1.5px solid #f59e0b;
+  background: linear-gradient(135deg, #fffbeb, #fef3c7);
+  color: #92400e;
+  font-size: 13px;
+  font-weight: 800;
+  transition: all 0.15s ease;
+}
+
+.final-exam-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(217, 119, 6, 0.18);
+}
+
+.final-exam-btn.active {
+  background: linear-gradient(135deg, #d97706, #b45309);
+  border-color: #b45309;
+  color: #fff;
+}
+
+.final-exam-pill {
+  font-size: 10.5px;
+  padding: 2px 6px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.75);
+  color: #b45309;
+}
+
+.final-exam-btn.active .final-exam-pill {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+.exam-mode-card {
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: all 0.15s ease;
+}
+
+.exam-mode-card:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}

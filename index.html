@@ -10,8 +10,8 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="apple-touch-icon" href="icon.svg" />
   <link rel="manifest" href="manifest.json" />
-  <title>AP Micro 5-Point Studio · 交互式复习应用 (Unit 1–2)</title>
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <title>AP Micro 5-Point Studio · 期末冲刺版 (Unit 1–3)</title>
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <div class="app-shell">
@@ -21,13 +21,13 @@
         <div class="brand-logo">5</div>
         <div class="brand-text">
           <div class="brand-title">AP Micro Studio</div>
-          <div class="brand-sub">美高10年级 · 目标 5 分</div>
+          <div class="brand-sub">美高10年级 · 期末 Unit 1–3</div>
         </div>
       </div>
 
-      <!-- 单元切换区（Unit 1 & Unit 2 已解锁，Unit 3 预留） -->
+      <!-- 单元切换区（Unit 1, 2, 3 全解锁） -->
       <div class="unit-switcher">
-        <div class="sidebar-label">期末考范围 (Unit 1–3)</div>
+        <div class="sidebar-label">期末考范围 (Unit 1–3 全解锁)</div>
         <button class="unit-pill active" data-unit="1">
           <span class="unit-dot live"></span>
           <span class="unit-name">Unit 1 · Basic Concepts</span>
@@ -38,10 +38,16 @@
           <span class="unit-name">Unit 2 · Supply &amp; Demand</span>
           <span class="unit-badge">20–25%</span>
         </button>
-        <button class="unit-pill locked" data-unit="3" title="完成 Unit 2 后开启 Unit 3 生产与成本">
-          <span class="unit-dot"></span>
+        <button class="unit-pill" data-unit="3">
+          <span class="unit-dot live"></span>
           <span class="unit-name">Unit 3 · Production &amp; Cost</span>
-          <span class="unit-badge">待解锁</span>
+          <span class="unit-badge">22–25%</span>
+        </button>
+
+        <!-- 跨单元期末混考直达按钮 -->
+        <button class="final-exam-btn" id="nav-final-exam" data-tab="finalexam">
+          <span>🏆 期末综合混考 (U1–U3)</span>
+          <span class="final-exam-pill">盲判真题</span>
         </button>
       </div>
 
@@ -110,12 +116,10 @@
           </div>
         </div>
         <div class="topbar-right">
-          <!-- 语言模式切换 -->
           <div class="lang-switch" role="group" aria-label="语言显示模式">
             <button class="lang-btn active" data-lang="bilingual">中英双语</button>
             <button class="lang-btn" data-lang="en">AP 英文</button>
           </div>
-          <!-- 期末倒计时胶囊 -->
           <button class="countdown-pill" id="btn-edit-dates" title="点击自定义考试日期">
             <span>期末考</span>
             <strong id="finals-days-left">--天</strong>
@@ -132,6 +136,7 @@
         <section class="view" id="view-quiz"></section>
         <section class="view" id="view-frq"></section>
         <section class="view" id="view-cheatsheet"></section>
+        <section class="view" id="view-finalexam"></section>
       </main>
     </div>
   </div>
@@ -163,10 +168,12 @@
   <!-- 全局轻提示 -->
   <div class="toast" id="toast"></div>
 
-  <!-- 数据与逻辑脚本（直接双击打开亦无 CORS 问题） -->
-  <script src="data/unit1.js?v=3"></script>
-  <script src="data/unit2.js?v=3"></script>
-  <script src="labs_u2.js?v=3"></script>
-  <script src="app.js?v=3"></script>
+  <!-- 数据与逻辑脚本（带防缓存版本号 v=4） -->
+  <script src="data/unit1.js?v=4"></script>
+  <script src="data/unit2.js?v=4"></script>
+  <script src="data/unit3.js?v=4"></script>
+  <script src="labs_u2.js?v=4"></script>
+  <script src="labs_u3.js?v=4"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

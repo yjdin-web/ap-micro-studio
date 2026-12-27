@@ -3,20 +3,22 @@
 
   const ALL_UNITS = {
     1: window.AP_MICRO_DATA.unit1,
-    2: window.AP_MICRO_DATA.unit2
+    2: window.AP_MICRO_DATA.unit2,
+    3: window.AP_MICRO_DATA.unit3
   };
   const STORAGE_KEY = "ap_micro_studio_u1_v1";
 
   const UNIT_REASONS = {
     1: ["概念混淆", "公式用反(如Input/Output)", "计算粗心", "英文题干没看懂"],
-    2: ["概念混淆(Slide/Shift)", "移线/正负号搞反", "面积/弹性算错", "英文题干没看懂"]
+    2: ["概念混淆(Slide/Shift)", "移线/正负号搞反", "面积/弹性算错", "英文题干没看懂"],
+    3: ["缩写/概念混淆", "固定vs可变成本搞混", "MR=MC或停产判断错", "英文题干没看懂"]
   };
 
   function createDefaultUnitState(unitId) {
     const u = ALL_UNITS[unitId];
     return {
       learnTopic: u.topics[0].id,
-      labTab: unitId === 1 ? "ppc" : "sd",
+      labTab: unitId === 1 ? "ppc" : unitId === 2 ? "sd" : "prod",
       masteredConcepts: [],
       fcStatus: {},
       quizHistory: {},
@@ -40,7 +42,8 @@
       },
       units: {
         1: createDefaultUnitState(1),
-        2: createDefaultUnitState(2)
+        2: createDefaultUnitState(2),
+        3: createDefaultUnitState(3)
       }
     };
   }
@@ -98,7 +101,8 @@
         dates: { ...base.dates, ...(parsed.dates || {}) },
         units: {
           1: normalizeUnitState(1, parsed.units[1]),
-          2: normalizeUnitState(2, parsed.units[2])
+          2: normalizeUnitState(2, parsed.units[2]),
+          3: normalizeUnitState(3, parsed.units[3])
         }
       };
     } catch {
@@ -183,21 +187,43 @@
 
     // FRQ
     frqIndex: 0,
-    frqShowRubric: {}
+    frqShowRubric: {},
+
+    // Final Exam (Unit 1–3 期末综合混考)
+    feStarted: false,
+    fePreset: "diagnostic", // 'foundation' | 'diagnostic' | 'full'
+    feQuestions: [],
+    feAnswers: {},
+    feSubmitted: false,
+    feIndex: 0,
+    feSecondsLeft: 20 * 60,
+    feTimerId: null,
+    feOnlyWrong: false
   };
 
   function getTabMeta(tab) {
+    if (tab === "finalexam") {
+      return {
+        title: "🏆 Unit 1–3 期末综合混考 (盲判真题)",
+        sub: "隐藏章节标签模拟真实考场 · 交卷自动生成三单元体检并将错题回流各单元错题本"
+      };
+    }
     const u = getUnit();
     const firstT = u.topics[0].id;
     const lastT = u.topics[u.topics.length - 1].id;
+    const labSub = state.activeUnit === 1
+      ? "动手拖动图形与数据，直观理解 PPC、比较优势与效用最大化"
+      : state.activeUnit === 2
+      ? "动手移动供需曲线、拖动弹性与总收益矩形、实时计算税负与关税 DWL"
+      : "小厨房招工看边际递减、房租vs工资移线实验、完全竞争老板盈利/停产决策";
     const map = {
       dashboard: { title: `${u.code} 学习总览与弱点诊断`, sub: `AP Microeconomics · ${u.code} ${u.titleEn} (${u.weight})` },
       learn: { title: `三阶通俗精讲 Learn (${firstT}–${lastT})`, sub: "生活直觉 → AP 模型公式 → 5 分避坑 · 零基础平滑过渡" },
-      labs: { title: `${u.code} 经济学交互实验室 Labs`, sub: state.activeUnit === 1 ? "动手拖动图形与数据，直观理解 PPC、比较优势与效用最大化" : "动手移动供需曲线、拖动弹性与总收益矩形、实时计算税负与关税 DWL" },
+      labs: { title: `${u.code} 经济学交互实验室 Labs`, sub: labSub },
       flashcards: { title: `AP 双语闪卡 Flashcards (${u.flashcards.length}词)`, sub: `${u.code} 必背术语 · 支持空格翻转与快捷自评` },
       quiz: { title: `分层刷题、弱点特训与错题康复 (${u.questions.length}题)`, sub: "Lv.1 基础过关 → Lv.3 5 分压轴 · 错题连对 2 次彻底攻克" },
       frq: { title: `FRQ 简答特训 (${u.frqs.length} 题)`, sub: "对照 College Board 官方 Scoring Rubric 练习拿满采分点" },
-      cheatsheet: { title: `${u.code} 考前速记 Cheat Sheet`, sub: "核心公式口诀、5 分避坑清单与每日 15 分钟提分节奏" }
+      cheatsheet: { title: `${u.code} 考前速记 Cheat Sheet`, sub: "大白话核心公式墙、5 分避坑清单与每日 15 分钟提分节奏" }
     };
     return map[tab] || map.dashboard;
   }
@@ -368,8 +394,10 @@
     document.getElementById("sidebar-mastery-bar").style.width = `${m.pct}%`;
 
     document.querySelectorAll(".unit-pill").forEach((btn) => {
-      btn.classList.toggle("active", Number(btn.dataset.unit) === state.activeUnit);
+      btn.classList.toggle("active", state.tab !== "finalexam" && Number(btn.dataset.unit) === state.activeUnit);
     });
+    const feBtn = document.getElementById("nav-final-exam");
+    if (feBtn) feBtn.classList.toggle("active", state.tab === "finalexam");
 
     const wrongBadge = document.getElementById("nav-wrong-badge");
     if (m.wrongCount > 0) {
@@ -388,15 +416,13 @@
 
   function switchUnit(unitId) {
     if (!ALL_UNITS[unitId]) {
-      toast(`Unit ${unitId} 将在完成 Unit 2 后为你解锁扩展！`);
+      toast(`Unit ${unitId} 暂未开启`);
       return;
     }
-    if (ui.mockTimerId) {
-      clearInterval(ui.mockTimerId);
-      ui.mockTimerId = null;
-    }
+    if (ui.mockTimerId) { clearInterval(ui.mockTimerId); ui.mockTimerId = null; }
+    if (ui.feTimerId) { clearInterval(ui.feTimerId); ui.feTimerId = null; }
     state.activeUnit = unitId;
-    // 重置临时筛选与索引
+    if (state.tab === "finalexam") state.tab = "dashboard";
     ui.fcFilter = "all";
     ui.fcIndex = 0;
     ui.fcFlipped = false;
@@ -407,6 +433,13 @@
     ui.sessionAnswers = {};
     ui.frqIndex = 0;
     saveState();
+
+    document.querySelectorAll(".nav-item").forEach((el) => {
+      el.classList.toggle("active", el.dataset.tab === state.tab);
+    });
+    document.querySelectorAll(".view").forEach((el) => {
+      el.classList.toggle("active", el.id === `view-${state.tab}`);
+    });
 
     const meta = getTabMeta(state.tab);
     document.getElementById("page-title").textContent = meta.title;
@@ -419,10 +452,8 @@
   }
 
   function switchTab(tab) {
-    if (tab !== "quiz" && ui.mockTimerId) {
-      clearInterval(ui.mockTimerId);
-      ui.mockTimerId = null;
-    }
+    if (tab !== "quiz" && ui.mockTimerId) { clearInterval(ui.mockTimerId); ui.mockTimerId = null; }
+    if (tab !== "finalexam" && ui.feTimerId) { clearInterval(ui.feTimerId); ui.feTimerId = null; }
     state.tab = tab;
     saveState();
 
@@ -452,6 +483,7 @@
       case "quiz": renderQuiz(); break;
       case "frq": renderFrq(); break;
       case "cheatsheet": renderCheatsheet(); break;
+      case "finalexam": renderFinalExam(); break;
     }
   }
 
@@ -509,12 +541,13 @@
       <div class="hero-banner">
         <div>
           <div class="hero-kicker">AP Microeconomics · ${u.code} ${u.titleEn} (${u.weight})</div>
-          <h2>${state.activeUnit === 1 ? "从生活大白话起步，稳稳拿下 Unit 1" : "吃透供需、弹性与政府干预，拿下 AP 最高权重单元！"}</h2>
-          <p class="cn-only">紧扣 Krugman 教材、2026 AP CED 与老师课堂 PPT：先用生活直觉听懂概念 → 进 3 大实验室动手推演 → 按 Lv.1 基础到 Lv.3 压轴阶梯刷题 → 错题连对 2 次彻底清零！</p>
+          <h2>${state.activeUnit === 1 ? "从生活大白话起步，稳稳拿下 Unit 1" : state.activeUnit === 2 ? "吃透供需、弹性与政府干预，拿下核心单元！" : "不怕成本缩写：用开奶茶店的故事彻底听懂 Unit 3！"}</h2>
+          <p class="cn-only">紧扣 Krugman 教材、2026 AP CED 与老师课堂 PPT：先用大白话生活故事听懂概念 → 进 3 大实验室动手拖图形 → 按 Lv.1 基础过关刷起 → 错题连对 2 次彻底清零！</p>
           <div class="hero-actions">
             <button class="hero-btn-white" id="btn-start-drill">⚡ 开启今日弱点靶向特训 (8题)</button>
             <button class="hero-btn-glass" data-go="learn">📚 三阶通俗精讲</button>
             <button class="hero-btn-glass" data-go="labs">🔬 3 大交互实验室</button>
+            <button class="hero-btn-glass" data-go="finalexam">🏆 Unit 1–3 期末混考</button>
           </div>
         </div>
         <div class="hero-ring-box">
@@ -694,9 +727,15 @@
       if (topicId === "1.5" || topicId === "1.6") return { lab: "utility", text: "🔬 打开效用最大化模拟器" };
       return null;
     }
-    if (["2.1", "2.2", "2.6", "2.7"].includes(topicId)) return { lab: "sd", text: "🔬 打开供需均衡 & 双移动台" };
-    if (["2.3", "2.4", "2.5"].includes(topicId)) return { lab: "elasticity", text: "🔬 打开弹性 & 总收益检验台" };
-    if (["2.8", "2.9"].includes(topicId)) return { lab: "gov", text: "🔬 打开限价/税负/关税实验室" };
+    if (state.activeUnit === 2) {
+      if (["2.1", "2.2", "2.6", "2.7"].includes(topicId)) return { lab: "sd", text: "🔬 打开供需均衡 & 双移动台" };
+      if (["2.3", "2.4", "2.5"].includes(topicId)) return { lab: "elasticity", text: "🔬 打开弹性 & 总收益检验台" };
+      if (["2.8", "2.9"].includes(topicId)) return { lab: "gov", text: "🔬 打开限价/税负/关税实验室" };
+      return null;
+    }
+    if (topicId === "3.1") return { lab: "prod", text: "🔬 打开小厨房招工模拟器" };
+    if (topicId === "3.2" || topicId === "3.3") return { lab: "costs", text: "🔬 打开成本四线 & 移线实验台" };
+    if (["3.4", "3.5", "3.6", "3.7"].includes(topicId)) return { lab: "firm", text: "🔬 打开完全竞争老板决策台" };
     return null;
   }
 
@@ -881,7 +920,7 @@
   function renderLabs() {
     const us = getUS();
     const el = document.getElementById("view-labs");
-    const tabs = state.activeUnit === 1 ? U1_LAB_TABS : window.AP_MICRO_U2_LABS.tabs;
+    const tabs = state.activeUnit === 1 ? U1_LAB_TABS : state.activeUnit === 2 ? window.AP_MICRO_U2_LABS.tabs : window.AP_MICRO_U3_LABS.tabs;
     if (!tabs.some((t) => t.id === us.labTab)) us.labTab = tabs[0].id;
 
     el.innerHTML = `
@@ -907,6 +946,10 @@
     const body = document.getElementById("lab-body");
     if (state.activeUnit === 2) {
       window.AP_MICRO_U2_LABS.render(us.labTab, body);
+      return;
+    }
+    if (state.activeUnit === 3) {
+      window.AP_MICRO_U3_LABS.render(us.labTab, body);
       return;
     }
     if (us.labTab === "ppc") renderLabPPC();
@@ -1735,6 +1778,48 @@
   // ================= 7. CHEAT SHEET =================
   function renderCheatsheet() {
     const el = document.getElementById("view-cheatsheet");
+    if (state.activeUnit === 3) {
+      el.innerHTML = `
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-title"><span>⚡ Unit 3 大白话核心公式墙（考前 5 分钟必看）</span><button class="btn-secondary" onclick="window.print()">🖨️ 打印速记页</button></div>
+          <div class="formula-box">
+            <span class="hl-formula">1. 生产函数 (3.1):</span>       MP = ΔTP ÷ ΔL（新招 1 人多干的活 = TP 斜率）；AP = TP ÷ L（人均）<br>
+            <span class="hl-formula">2. 总成本与均成本 (3.2):</span>  TC = TFC(死钱) + TVC(活钱)；ATC = AFC + AVC；MC = ΔTC ÷ ΔQ<br>
+            <span class="hl-formula">3. 移线铁律 (3.2):</span>       房租/定额税(固定)变 → 只移 TC/AFC/ATC，<strong>MC 与 AVC 不动！</strong><br>
+            <span class="hl-formula"></span>                         工资/原料/从量税(可变)变 → MC/AVC/ATC/TC 全动，仅 AFC 不动！<br>
+            <span class="hl-formula">4. 利润账本 (3.4):</span>       会计利润 = TR − 显性；经济利润 = TR − 显性 − 隐性（= 0 叫正常利润）<br>
+            <span class="hl-formula">5. 黄金产量 (3.5):</span>       完全竞争 Mr. DARP (MR=D=AR=P)；最优产量永远找 <strong>MR = MC</strong>！<br>
+            <span class="hl-formula">6. 短期开不开门 (3.6):</span>   P &gt; ATC 赚；AVC ≤ P &lt; ATC 亏但继续开；<strong>P &lt; AVC 立刻关门 (Q=0)！</strong><br>
+            <span class="hl-formula">7. 长期大结局 (3.7):</span>     自由进出 → <strong>P = MR = MC = min ATC</strong>（零经济利润 + 生产/配置双重效率）
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title"><span>🚨 Unit 3 八大必避 5 分陷阱</span></div>
+            <ol style="margin-left:18px;font-size:13.5px;display:flex;flex-direction:column;gap:8px;color:var(--ink-secondary);">
+              <li><strong>短期不是“少于一年”</strong>：只要至少有 1 样固定投入（如房租/机器换不了）就是短期。</li>
+              <li><strong>边际报酬递减时 TP 没掉</strong>：只要 MP &gt; 0，总产量 TP 还在涨，只是涨得变慢了。</li>
+              <li><strong>MC 穿过 AVC 和 ATC 最低点</strong>：想成考试成绩拉均分——MC 在下方拉低均分，在上方拉高均分！</li>
+              <li><strong>一次性定额税不影响短期产量</strong>：Lump-sum tax 是固定成本，不移 MC → MR=MC 交点 Q* 不变！</li>
+              <li><strong>长期 LRATC 上翘不是因为边际报酬递减</strong>：长期没有固定要素，那是管理混乱造成的 Diseconomies of Scale。</li>
+              <li><strong>经济利润 = 0 没亏钱</strong>：Normal Profit 时会计利润为正，刚好赚回了机会成本！</li>
+              <li><strong>短期亏钱别急着关门</strong>：只要 P ≥ AVC，卖一杯就能帮补一点房租，比关门干亏全部房租少亏！</li>
+              <li><strong>短期供给线是哪一段</strong>：最低 AVC 以上的 MC 曲线（低于 min AVC 直接停产 Q=0）。</li>
+            </ol>
+          </div>
+          <div class="card">
+            <div class="card-title"><span>🎯 期末考前 10 天冲刺节奏</span></div>
+            <div style="font-size:13.5px;color:var(--ink-secondary);display:flex;flex-direction:column;gap:10px;">
+              <p><strong>第 1 步：</strong>先玩一遍 Unit 3 三个实验室，用「披萨店招工」「房租 vs 工资滑块」「老板开不开门」建立画面直觉，别死背字母！</p>
+              <p><strong>第 2 步：</strong>先刷完 Unit 3 全部 16 道 <strong>Lv.1 基础过关题</strong>建立信心，再进 Lv.2 和 Lv.3。</p>
+              <p><strong>第 3 步：</strong>立刻点击左侧橙色按钮 <strong>「🏆 期末综合混考 (U1–U3)」</strong>，隐藏章节标签盲做一套卷子，按三单元体检报告把最弱的那一章错题连对 2 次彻底清零！</p>
+            </div>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
     if (state.activeUnit === 2) {
       el.innerHTML = `
         <div class="card" style="margin-bottom:16px;">
@@ -1818,6 +1903,345 @@
     `;
   }
 
+  // ================= 8. 期末综合混考 (UNIT 1–3 盲判模式) =================
+  function pickRandom(arr, count) {
+    return arr.slice().sort(() => Math.random() - 0.5).slice(0, count);
+  }
+
+  function startFinalExam(preset) {
+    const u1Qs = ALL_UNITS[1].questions.map((q) => ({ ...q, _unitId: 1 }));
+    const u2Qs = ALL_UNITS[2].questions.map((q) => ({ ...q, _unitId: 2 }));
+    const u3Qs = ALL_UNITS[3].questions.map((q) => ({ ...q, _unitId: 3 }));
+
+    let pool = [];
+    let minutes = 20;
+    if (preset === "foundation") {
+      // 基础过关混考：仅 Lv.1 & Lv.2，每单元 6 题 = 18 题
+      pool = [
+        ...pickRandom(u1Qs.filter((q) => q.level <= 2), 6),
+        ...pickRandom(u2Qs.filter((q) => q.level <= 2), 6),
+        ...pickRandom(u3Qs.filter((q) => q.level <= 2), 6)
+      ];
+      minutes = 22;
+    } else if (preset === "full") {
+      // 全真期末套卷：按 AP 权重比例 U1:6 / U2:12 / U3:12 = 30 题
+      pool = [
+        ...pickRandom(u1Qs, 6),
+        ...pickRandom(u2Qs, 12),
+        ...pickRandom(u3Qs, 12)
+      ];
+      minutes = 35;
+    } else {
+      // 快速摸底卷：全梯度，每单元 6 题 = 18 题
+      pool = [
+        ...pickRandom(u1Qs, 6),
+        ...pickRandom(u2Qs, 6),
+        ...pickRandom(u3Qs, 6)
+      ];
+      minutes = 20;
+    }
+
+    // 彻底打乱顺序，真正模拟期末考“盲判考点”
+    ui.feStarted = true;
+    ui.fePreset = preset;
+    ui.feQuestions = pool.sort(() => Math.random() - 0.5);
+    ui.feAnswers = {};
+    ui.feSubmitted = false;
+    ui.feIndex = 0;
+    ui.feOnlyWrong = false;
+    ui.feSecondsLeft = minutes * 60;
+
+    clearInterval(ui.feTimerId);
+    ui.feTimerId = setInterval(() => {
+      if (state.tab !== "finalexam" || !ui.feStarted || ui.feSubmitted) {
+        clearInterval(ui.feTimerId);
+        return;
+      }
+      ui.feSecondsLeft--;
+      const tEl = document.getElementById("fe-timer-text");
+      if (tEl) tEl.textContent = formatTime(ui.feSecondsLeft);
+      if (ui.feSecondsLeft <= 0) {
+        clearInterval(ui.feTimerId);
+        submitFinalExam();
+      }
+    }, 1000);
+    renderFinalExam();
+  }
+
+  function submitFinalExam() {
+    ui.feSubmitted = true;
+    clearInterval(ui.feTimerId);
+    // 将每道作答同步写入所属 Unit 的刷题记录与错题康复本！
+    ui.feQuestions.forEach((q) => {
+      const sel = ui.feAnswers[q.id];
+      if (sel === undefined) return;
+      const us = state.units[q._unitId];
+      const ok = sel === q.answer;
+      us.quizHistory[q.id] = { selected: sel, correct: ok };
+      if (!ok) {
+        if (!us.wrongIds.includes(q.id)) us.wrongIds.push(q.id);
+        const prev = us.wrongMeta[q.id] || { count: 0, streak: 0, reason: "" };
+        us.wrongMeta[q.id] = { ...prev, count: prev.count + 1, streak: 0 };
+      } else if (us.wrongIds.includes(q.id)) {
+        const prev = us.wrongMeta[q.id] || { count: 1, streak: 0, reason: "" };
+        const nextStreak = prev.streak + 1;
+        us.wrongMeta[q.id] = { ...prev, streak: nextStreak };
+        if (nextStreak >= 2) us.wrongIds = us.wrongIds.filter((id) => id !== q.id);
+      }
+    });
+    saveState();
+    updateGlobalChrome();
+    toast("交卷完成！三单元错题已自动同步进各自错题康复本！");
+    renderFinalExam();
+  }
+
+  function renderFinalExam() {
+    const el = document.getElementById("view-finalexam");
+
+    if (!ui.feStarted) {
+      const m1 = calcMastery(1), m2 = calcMastery(2), m3 = calcMastery(3);
+      el.innerHTML = `
+        <div class="hero-banner" style="background:linear-gradient(135deg,#78350f 0%,#b45309 50%,#d97706 100%);">
+          <div>
+            <div class="hero-kicker">Final Exam Simulator · Unit 1–3 Mixed</div>
+            <h2>真实期末考不会告诉你“这题考哪一章”</h2>
+            <p>答题时系统会<strong>故意隐藏 Unit 和 Topic 编号</strong>，专门训练你读完英文题干立刻判断该用哪个模型（PPC / 比较优势 / 供需 / 弹性 / 关税 / 成本 / MR=MC）的能力。交卷后自动出具三单元体检报告，所有错题自动收入对应单元的错题康复本！</p>
+          </div>
+          <div class="hero-ring-box">
+            <div class="hero-ring-pct">${ALL_UNITS[1].questions.length + ALL_UNITS[2].questions.length + ALL_UNITS[3].questions.length}</div>
+            <div class="hero-ring-label">三单元总真题库</div>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:20px;">
+          <div class="exam-mode-card">
+            <span class="badge badge-green" style="align-self:flex-start;">推荐新手起步</span>
+            <h3 style="font-size:17px;">🟢 基础过关混考</h3>
+            <p style="font-size:13.5px;color:var(--ink-secondary);flex:1;"><strong>18 题 · 22 分钟</strong>（仅抽 Lv.1 与 Lv.2 题，每单元各 6 题）。先练盲判基础题，快速建立混考自信！</p>
+            <button class="btn-primary" data-start-fe="foundation">开始基础混考</button>
+          </div>
+          <div class="exam-mode-card">
+            <span class="badge badge-blue" style="align-self:flex-start;">日常诊断首选</span>
+            <h3 style="font-size:17px;">🚀 三单元快速摸底</h3>
+            <p style="font-size:13.5px;color:var(--ink-secondary);flex:1;"><strong>18 题 · 20 分钟</strong>（全难度混抽，U1/U2/U3 各 6 题）。20 分钟立刻测出你现在最弱的是哪一章！</p>
+            <button class="btn-primary" data-start-fe="diagnostic">开始快速摸底</button>
+          </div>
+          <div class="exam-mode-card">
+            <span class="badge badge-amber" style="align-self:flex-start;">考前冲刺模拟</span>
+            <h3 style="font-size:17px;">🏆 全真期末套卷</h3>
+            <p style="font-size:13.5px;color:var(--ink-secondary);flex:1;"><strong>30 题 · 35 分钟</strong>（按 AP 权重比例：U1 占 6 题，U2 占 12 题，U3 占 12 题）。完全模拟 1 月初真实期末考节奏！</p>
+            <button class="btn-primary" style="background:#b45309;border-color:#b45309;" data-start-fe="full">开始 30 题全真卷</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>📊 当前三单元准备度一览</span></div>
+          <div class="grid-3">
+            ${[1, 2, 3].map((uid) => {
+              const u = ALL_UNITS[uid], m = uid === 1 ? m1 : uid === 2 ? m2 : m3;
+              return `
+                <div style="padding:14px;border-radius:12px;border:1px solid var(--border);background:var(--surface-subtle);">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                    <strong>${u.code} · ${u.titleCn}</strong>
+                    <span class="badge ${m.pct >= 75 ? "badge-green" : "badge-blue"}">${m.pct}%</span>
+                  </div>
+                  <div class="progress-bar" style="margin-bottom:8px;"><div class="progress-fill" style="width:${m.pct}%"></div></div>
+                  <div style="font-size:12px;color:var(--ink-muted);">已做 ${m.attemptedQ}/${m.totalQ} 题 · 待康复错题 ${m.wrongCount} 道</div>
+                  <button class="btn-soft" style="margin-top:10px;width:100%;font-size:12px;" data-fe-jump-unit="${uid}">进入 ${u.code} 复习</button>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+
+      el.querySelectorAll("[data-start-fe]").forEach((btn) => {
+        btn.addEventListener("click", () => startFinalExam(btn.dataset.startFe));
+      });
+      el.querySelectorAll("[data-fe-jump-unit]").forEach((btn) => {
+        btn.addEventListener("click", () => switchUnit(Number(btn.dataset.feJumpUnit)));
+      });
+      return;
+    }
+
+    // 考试中或交卷复盘视图
+    const viewList = ui.feSubmitted && ui.feOnlyWrong
+      ? ui.feQuestions.filter((q) => ui.feAnswers[q.id] !== q.answer)
+      : ui.feQuestions;
+    if (ui.feIndex >= viewList.length) ui.feIndex = 0;
+
+    let reportHtml = "";
+    if (ui.feSubmitted) {
+      const total = ui.feQuestions.length;
+      const right = ui.feQuestions.filter((q) => ui.feAnswers[q.id] === q.answer).length;
+      const pct = Math.round((right / total) * 100);
+      const grade = pct >= 85 ? "A / AP 5 分稳态 🎉" : pct >= 75 ? "A- / 冲 5 分就差一点 💪" : pct >= 65 ? "B / 需针对弱项补强" : "先把红灯单元 Lv.1 基础刷透";
+
+      const unitStats = [1, 2, 3].map((uid) => {
+        const qs = ui.feQuestions.filter((q) => q._unitId === uid);
+        const ok = qs.filter((q) => ui.feAnswers[q.id] === q.answer).length;
+        const p = qs.length ? Math.round((ok / qs.length) * 100) : 0;
+        return { uid, code: ALL_UNITS[uid].code, name: ALL_UNITS[uid].titleCn, ok, total: qs.length, pct: p };
+      });
+      const weakestUnit = unitStats.slice().sort((a, b) => a.pct - b.pct)[0];
+
+      reportHtml = `
+        <div class="card" style="margin-bottom:16px;border-color:${pct >= 80 ? "var(--green-border)" : "var(--amber-border)"};">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+            <div>
+              <h2 style="font-size:20px;">🏁 混考成绩：${right} / ${total}（正确率 ${pct}%）</h2>
+              <div style="font-size:13.5px;color:var(--ink-secondary);margin-top:2px;">评估：<strong>${grade}</strong> · 所有错题已自动分类收入对应单元错题康复本</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn-primary" id="fe-go-weakest">👉 去补强最弱单元：${weakestUnit.code}</button>
+              <button class="btn-secondary" id="fe-back-lobby">换一套卷重考</button>
+            </div>
+          </div>
+          <div class="grid-3">
+            ${unitStats.map((s) => `
+              <div style="padding:12px 14px;border-radius:10px;border:1px solid var(--border);background:${s.pct < 65 ? "var(--red-soft)" : s.pct >= 80 ? "var(--green-soft)" : "var(--amber-soft)"};">
+                <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:800;">
+                  <span>${s.code} · ${s.name}</span>
+                  <span>${s.ok}/${s.total} (${s.pct}%)</span>
+                </div>
+                <div class="progress-bar" style="margin-top:6px;"><div class="progress-fill" style="width:${s.pct}%;background:${s.pct < 65 ? "var(--red)" : s.pct >= 80 ? "var(--green)" : "var(--amber)"}"></div></div>
+              </div>
+            `).join("")}
+          </div>
+          <div style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <label style="font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;cursor:pointer;">
+              <input type="checkbox" id="fe-only-wrong-chk" ${ui.feOnlyWrong ? "checked" : ""} /> 只看本次做错的题 (${total - right} 题)
+            </label>
+            <span style="font-size:12.5px;color:var(--ink-muted);">下方已揭晓每题真实所属 Unit 和大白话详解</span>
+          </div>
+        </div>
+      `;
+    }
+
+    const q = viewList[ui.feIndex];
+    const letters = ["A", "B", "C", "D", "E"];
+    const answeredCount = Object.keys(ui.feAnswers).length;
+
+    el.innerHTML = `
+      <div class="quiz-topbar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button class="btn-secondary" id="fe-exit-btn" style="padding:6px 12px;font-size:12.5px;">← 返回选卷</button>
+          <span class="badge badge-amber">盲判模式：${ui.feSubmitted ? "已交卷 · 章节已揭晓" : "已隐藏 Unit/Topic 编号"}</span>
+          <span class="badge badge-blue">已答 ${answeredCount} / ${ui.feQuestions.length}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="badge badge-amber" style="font-size:13.5px;padding:5px 12px;">⏱️ <span id="fe-timer-text">${formatTime(ui.feSecondsLeft)}</span></span>
+          ${!ui.feSubmitted ? `<button class="btn-primary" id="fe-submit-btn">交卷出三单元体检</button>` : ""}
+        </div>
+      </div>
+
+      ${reportHtml}
+
+      ${!q ? `
+        <div class="card" style="text-align:center;padding:40px 20px;">
+          <h3>🎉 太牛了！本次混考全部答对，没有错题！</h3>
+        </div>
+      ` : `
+        <div class="quiz-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <span class="badge badge-blue">第 ${ui.feIndex + 1} / ${viewList.length} 题</span>
+              ${ui.feSubmitted
+                ? `<span class="badge badge-purple">揭晓：Unit ${q._unitId} · Topic ${q.topic}</span><span class="badge badge-amber">${q.difficulty}</span>`
+                : `<span class="badge badge-purple">考点已隐藏 · 请自己判断用哪个模型</span>`}
+            </div>
+            ${ui.feSubmitted ? `<span style="font-size:12px;color:var(--ink-muted);">${q.source}</span>` : ""}
+          </div>
+
+          <div class="quiz-stem">${q.stemEn}</div>
+          <div class="quiz-stem-cn cn-only">${q.stemCn}</div>
+
+          <div class="quiz-options">
+            ${q.options.map((opt, idx) => {
+              const sel = ui.feAnswers[q.id];
+              let cls = "";
+              if (ui.feSubmitted) {
+                if (idx === q.answer) cls = "correct";
+                else if (idx === sel) cls = "wrong";
+              } else if (idx === sel) {
+                cls = "selected";
+              }
+              return `<button class="quiz-opt ${cls}" data-fe-opt="${idx}" ${ui.feSubmitted ? "disabled" : ""}><span class="opt-letter">${letters[idx]}</span><span>${opt}</span></button>`;
+            }).join("")}
+          </div>
+
+          ${ui.feSubmitted ? `
+            <div class="quiz-explain">
+              <strong style="color:${ui.feAnswers[q.id] === q.answer ? "var(--green)" : "var(--red)"};">
+                ${ui.feAnswers[q.id] === q.answer ? "✅ 回答正确！" : `❌ 你的选择：${ui.feAnswers[q.id] !== undefined ? letters[ui.feAnswers[q.id]] : "未作答"} · 正确答案：${letters[q.answer]}`}
+              </strong>
+              <div style="margin-top:6px;">${q.explain}</div>
+            </div>
+          ` : ""}
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;">
+            <button class="btn-secondary" id="fe-prev" ${ui.feIndex === 0 ? "disabled style='opacity:.45'" : ""}>← 上一题</button>
+            <button class="btn-primary" id="fe-next">${ui.feIndex < viewList.length - 1 ? "下一题 →" : (!ui.feSubmitted ? "交卷出体检报告" : "回到第 1 题")}</button>
+          </div>
+
+          <div class="quiz-nav-dots">
+            ${viewList.map((item, i) => {
+              let dCls = i === ui.feIndex ? "current" : "";
+              if (ui.feSubmitted) dCls += ui.feAnswers[item.id] === item.answer ? " right" : " wrong";
+              else if (ui.feAnswers[item.id] !== undefined) dCls += " answered";
+              return `<button class="q-dot ${dCls}" data-fe-dot="${i}">${i + 1}</button>`;
+            }).join("")}
+          </div>
+        </div>
+      `}
+    `;
+
+    document.getElementById("fe-exit-btn").addEventListener("click", () => {
+      clearInterval(ui.feTimerId);
+      ui.feStarted = false;
+      renderFinalExam();
+    });
+    const subBtn = document.getElementById("fe-submit-btn");
+    if (subBtn) subBtn.addEventListener("click", submitFinalExam);
+
+    const backLobby = document.getElementById("fe-back-lobby");
+    if (backLobby) backLobby.addEventListener("click", () => { ui.feStarted = false; renderFinalExam(); });
+
+    const goWeak = document.getElementById("fe-go-weakest");
+    if (goWeak) {
+      goWeak.addEventListener("click", () => {
+        const stats = [1, 2, 3].map((uid) => {
+          const qs = ui.feQuestions.filter((x) => x._unitId === uid);
+          const ok = qs.filter((x) => ui.feAnswers[x.id] === x.answer).length;
+          return { uid, pct: qs.length ? ok / qs.length : 1 };
+        }).sort((a, b) => a.pct - b.pct);
+        switchUnit(stats[0].uid);
+      });
+    }
+
+    const onlyWrongChk = document.getElementById("fe-only-wrong-chk");
+    if (onlyWrongChk) onlyWrongChk.addEventListener("change", (e) => { ui.feOnlyWrong = e.target.checked; ui.feIndex = 0; renderFinalExam(); });
+
+    if (q) {
+      el.querySelectorAll("[data-fe-opt]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (ui.feSubmitted) return;
+          ui.feAnswers[q.id] = Number(btn.dataset.feOpt);
+          renderFinalExam();
+        });
+      });
+      document.getElementById("fe-prev").addEventListener("click", () => { if (ui.feIndex > 0) { ui.feIndex--; renderFinalExam(); } });
+      document.getElementById("fe-next").addEventListener("click", () => {
+        if (ui.feIndex < viewList.length - 1) { ui.feIndex++; renderFinalExam(); }
+        else if (!ui.feSubmitted) submitFinalExam();
+        else { ui.feIndex = 0; renderFinalExam(); }
+      });
+      el.querySelectorAll("[data-fe-dot]").forEach((dot) => {
+        dot.addEventListener("click", () => { ui.feIndex = Number(dot.dataset.feDot); renderFinalExam(); });
+      });
+    }
+  }
+
   // ================= 模态框与全局事件 =================
   function openDateModal() {
     document.getElementById("input-finals-date").value = state.dates.finals;
@@ -1838,6 +2262,9 @@
     document.querySelectorAll(".nav-item").forEach((btn) => {
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
+
+    const feNavBtn = document.getElementById("nav-final-exam");
+    if (feNavBtn) feNavBtn.addEventListener("click", () => switchTab("finalexam"));
 
     document.querySelectorAll(".unit-pill").forEach((btn) => {
       btn.addEventListener("click", () => switchUnit(Number(btn.dataset.unit)));
